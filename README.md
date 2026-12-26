@@ -1,0 +1,352 @@
+# FutSim Obsidian 2.0.1 Beta — RP-система
+
+> Бета-ветка на базе v1.6.51. Существующая футбольная симуляция, историческая база, трансферы, турниры и сохранения остаются в проекте.
+
+## Новые RP-механики
+
+- **Создание персонажа:** биография до 6 000 символов без минимального порога длины; структурный анализ происхождения, переездов, семьи и профессий родственников, академий, клубов, футбольного пути, целей, вдохновения, игровых позиций, сильных и слабых качеств; безлимитный выбор черт характера; автоматическое создание родителей с аватарами, опционально брата и сестры.
+- **Личная RP-панель:** биография и характер, родственники, дружба с футболистами, романтические отношения и семейная история, дети и их развитие.
+- **Финансы:** личный баланс, микрозаймы, банковские кредиты, проценты и погашение долгов; покупка и аренда недвижимости и транспорта; расходы на образ жизни, водитель, бизнес и рекламные контракты.
+- **Мир вне поля:** автомобили, мотоциклы, гидроциклы, катера, самолёты и вертолёты; такси и общественный транспорт; водительские права или поездки с близкими/водителем.
+- **Карьера и общество:** обучение языкам, смена футбольного гражданства по семейному происхождению или через проживание и условия, смена позиции, статуса в составе, тренировки слабой ноги, восстановление, отдых и межсезонные активности.
+- **Медиа и риск:** публикации в соцсетях, интервью, футбольные издания, инсайды и слухи, встречи с болельщиками, церемония The Best, кино, коррупционные и допинговые риски.
+- **Управление:** тренерская карьера, покупка клуба при наличии средств, изменение схемы, стиля, тренера и статуса футболистов.
+- **Экипировка:** реальные производители формы назначаются клубам и сборным; поставщика можно сменить в профиле клуба или сборной.
+- **Связь с симуляцией:** RP-черты, непривычная позиция, образ жизни, восстановление и знание языка могут влиять на отбор в состав и эффективность в матчах; недельный шаг симуляции начисляет расходы, доходы, проценты и прогресс обучения.
+
+## Важные особенности бета-версии
+
+- Анализатор биографии версии 2 работает **локально по словарям, фразам, контекстным правилам и извлечению фактов**, без внешнего ИИ-сервиса. Он отдельно показывает факты, предположения о характере, выбранные самим игроком черты, уверенность и возможные RP-направления. Грубая лексика рассказчика не считается чертой футболиста; взгляды родственников не переносятся автоматически на персонажа. Возможная связь с другим гражданством показывается как зацепка для проверки, а не как подтверждённое право на паспорт. Анализ не является психологическим диагнозом.
+- RP-панель доступна из профиля футболиста и из блока ролевого игрока на странице симуляции. Для нового RP-персонажа все дополнительные данные создаются при создании игрока; у старых игроков RP-профиль создаётся при первом открытии панели.
+- Экономика, привычки, семья, обучение, гражданство и развитие детей используют игровой недельный шаг. Некоторые события вероятностные, поэтому результат не гарантирован.
+- Цены, доходы, условия займов, рекламные выплаты и последствия — игровые значения, не реальные финансовые предложения.
+- Это первая бета-итерация: отдельные RP-системы пока упрощены и будут расширяться по результатам тестирования.
+
+## Обновление данных
+
+- RP Analyzer schema: 2.
+- Save data version: 39.
+- Миграция добавляет поставщиков формы и необходимые поля RP без удаления истории матчей, трансферов и сезона.
+- Новые поля RP сохраняются вместе с текущим миром и переносятся через экспорт/импорт сохранения.
+
+---
+
+
+
+## v2.0.1 — Настройка анализатора биографий
+
+- Анализатор переработан по примерам биографий игроков: различает повествовательную биографию, краткий очерк, хронологический рассказ и скаутское описание игровых качеств.
+- Добавлено извлечение фактов: происхождение и места, переезды, семейная среда и профессии родителей, футбольные школы/академии, клубы, временные ориентиры, цели, мотивация, вдохновение, позиции, сильные стороны и ограничения.
+- Психологические гипотезы отделены от игровых навыков и от авторского стиля. Ругательства автора не трактуются как вспыльчивость игрока; политические взгляды родителя не приписываются ребёнку.
+- Расширены черты характера: импровизатор, креативный, тактически грамотный, аналитичный, интеллектуальный, любознательный, наблюдательный, адаптивный и другие. Выбор по-прежнему не ограничен.
+- В анализ добавлены основания для каждого сигнала, оценка уверенности и идеи возможных RP-сюжетов.
+- Убран любой смысловой порог длины: короткая биография принимается, просто выдаёт меньше выводов.
+- В RP-панели теперь показываются структурированные результаты анализа, а сохранённые анализы старой схемы пересчитываются при открытии.
+
+## v1.6.51 — Клубные турниры и удобная жеребьёвка
+
+- В профиле каждого клуба появился отдельный блок с турнирами текущего сезона: национальная лига, кубки, квалификации и международные турниры.
+- Для каждого соревнования показаны статус, этап, сыгранные матчи и неделя следующего этапа, если она известна. Учитываются прямые участники, участники квалификаций и клубы, уже сыгравшие матчи турнира.
+- Архив жеребьёвок переработан: список событий стал компактнее, добавлены понятные типы турниров и счётчики пар/групп/команд.
+- Просмотр жеребьёвки разделён на вкладки «Группы», «Пары» и «Участники», чтобы не прокручивать длинную страницу.
+- Таблицы групп показывают место, сыгранные матчи, баланс побед/ничьих/поражений, разницу мячей и очки. Пары и участники отображаются отдельными карточками.
+- Обновлён адаптивный вид для узких экранов; копирование жеребьёвки сохранено.
+
+## v1.6.50 — Discord export and typography polish
+
+- Discord copy blocks are formatted with readable titles, inline ratings and compact statistics.
+- Replaced shouty all-caps section headings in common copy actions.
+- Small interface labels use calmer sentence-style casing and more readable sizing.
+- Player statistic labels and values now share a balanced horizontal row.
+
+# FutSim Obsidian v1.6.51
+
+## v1.6.49 — Исправление окна контрактов
+
+- Исправлена ошибка открытия раздела «Контракты»: список стран для подбора аренды теперь формируется в правильной области видимости.
+- Упрощены пояснения и подписи в окне контрактов и аренды.
+- Переговоры, аренда, предложения клубов и редактирование условий сохранены.
+
+## v1.6.48 — Импорт 10 000 реальных профилей FIFA 19
+
+- Добавлен загрузчик исторической базы FIFA 19 сезона 2018/19. Цель — 10 000 подтверждённых профилей в мире; уже встроенные реальные записи учитываются и не дублируются по FIFA ID.
+- При импорте сохраняются ID FIFA 19, имя, гражданство, возраст на старте сезона, клуб, позиция, общий рейтинг, рост, вес, рабочая нога и игровой номер при наличии.
+- Колонка Potential и скрытые рейтинги не импортируются. Потенциал игроков не добавляется.
+- Игроки равномернее распределяются по клубам, чтобы база не состояла только из сильнейших команд. FIFA 19-профили помечаются F19 и учитываются отдельно от GEN.
+- Полный CSV не включён в ZIP: загрузчик скачивает его по нажатию (нужен интернет только для первого импорта). После импорта профили сохраняются в игровом сохранении и доступны офлайн. Есть ручной fallback через CSV.
+- CSV-импорт распознаёт FIFA 19 автоматически; целевой счётчик считает только подтверждённые профили с FIFA ID, а не сгенерированных игроков.
+
+Источник данных: FIFA 19 player dataset (Kaggle copy mirrored as GitHub Gist). Используются только фактические поля профиля; файл не содержит в игровом сохранении potential/attribute columns. См. `data/PLAYER_DATA_SOURCES.md`.
+
+## v1.6.47 — Сборные, молодёжные турниры и футбольные новости
+
+- Полный список 211 ассоциаций FIFA распределён по шести конфедерациям; все сборные доступны независимо от числа игроков в стране.
+- Для национальных составов обеспечен сбалансированный пул из 23 игроков: вратари, защитники, полузащитники и атакующие.
+- Если в стране или возрастной категории не хватает игроков, создаются игровые футболисты с пометкой `generated-national-team`. Они не выдаются за подтверждённых реальных людей и не учитываются в счётчике реальных профилей.
+- Гражданство новых сгенерированных клубных игроков выбирается с приоритетом страны клуба, затем конфедерации, затем остального мира.
+- Добавлены FIFA U-17 и U-20 World Cup, UEFA U-19 EURO и U-21 EURO, AFC/CAF/CONCACAF/CONMEBOL молодёжные турниры, OFC U-19 и олимпийский турнир U-23 по календарю симуляции. Молодёжные составы отбираются строго по возрасту.
+- Молодёжные соревнования имеют отдельные матчи, жеребьёвки, награды, трофеи, историю и новости.
+- Лента новостей получила поиск, фильтры по категории, типу события, периоду и конфедерации, сортировку по дате/популярности/комментариям, теги и действующие кнопки реакции/поделиться.
+- Счётчик показывает реальные/импортированные и сгенерированные профили отдельно; устаревшая планка `/501` удалена, отображается цель 10 000 реальных профилей.
+- Версия данных сохранения обновлена до 37. При миграции существующих сохранений обеспечивается комплектование недостающих клубных составов. Потенциал игроков не добавляется.
+
+**Примечание по базе:** встроенная исходная база содержит 1 000 вручную отобранных реальных профилей. Сгенерированные составы и национальные игроки учитываются отдельно. 10 000 подтверждённых реальных профилей не заявляются до импорта проверенной базы через CSV/JSON.
+
+## v1.6.46 — Полный список стран в поиске аренды
+
+- В настроенном запросе на поиск аренды добавлен отдельный выбор страны назначения по всем 211 ассоциациям FIFA сезона 2018/19.
+- Выбор страны больше не зависит от того, есть ли в базе симулятора лига этой страны. Если подходящих клубов в базе нет, поиск корректно может вернуть ноль предложений.
+- Список лиг теперь дополнительно фильтруется по выбранной стране; можно оставить любую лигу внутри выбранной страны.
+- Фильтр гражданства в базе игроков также показывает все страны FIFA, а не только страны уже имеющихся в сохранении футболистов.
+- Полный рандомный поиск сохранён без ограничений по стране и лиге.
+- Страна поиска сохраняется в запросе и отображается в карточке активного запроса.
+
+## v1.6.45 — Список ассоциаций FIFA 2018/19
+
+- Список стран и футбольных ассоциаций включает 211 уникальных участников FIFA сезона 2018/19.
+- Исторические названия приведены к периоду сезона, включая Свазиленд и Македонию.
+
+## v1.6.44 — Настраиваемый и случайный поиск аренды
+
+- В запросе к текущему клубу добавлены два режима: детальная настройка поиска и полный рандом.
+- В детальном режиме можно выбрать желаемую лигу (или любую), срок, роль, долю зарплаты арендатора, арендную плату и опцию выкупа с суммой.
+- В режиме полного рандома клубы и условия аренды подбираются случайно, без предпочтений игрока.
+- Поиск не гарантирует результат: если подходящих клубов нет, запрос остаётся активным до следующего сканирования/окна, но предложения могут не появиться.
+- Существующий прямой запрос выбранному клубу и переговоры по уже полученным предложениям сохранены.
+
+## v1.6.43 — Настройка доли зарплаты при аренде
+
+- Убран выбор доли зарплаты из автоматического поиска аренды через текущий клуб: подбор использует стандартное распределение 60%.
+- В самостоятельном запросе аренды выбранному клубу добавлен вариант 0%: зарплату полностью продолжает оплачивать исходный клуб.
+- В переговорах по ручному предложению аренды также доступен вариант 0%; расчёты и отображение сохраняют нулевое значение.
+
+## v1.6.42 — Аренды, клубный аудит и стартовые соглашения
+
+- Добавлен отдельный запрос текущему клубу на поиск аренды. Если окно закрыто, заявка ожидает следующего окна; во время открытого окна клуб может подобрать до трёх вариантов.
+- Сохранён отдельный режим самостоятельного предложения аренды выбранному клубу. В нём задаются срок, доля зарплаты, плата, роль и опция выкупа.
+- Добавлена отмена запроса на поиск аренды; принятая сделка закрывает конкурирующие предложения и очищает запрос.
+- В стартовый сезон 2018/19 добавлены реальные действующие аренды, включая James Rodriguez, Mateo Kovacic, Achraf Hakimi, Paco Alcacer, Andre Gomes, Tammy Abraham, Harry Wilson, Mason Mount, Andre Silva, David Ospina, Raul Jimenez, Ionut Radu, Leander Dendoncker, Kurt Zouma, Victor Camarasa и Sergio Rico.
+- Проведена проверка всех клубов: устранены 14 повторных регистраций Chaves, Fortaleza, CSA, Avai, Goias, Cobresal, Union Magdalena, Oita Trinita, Matsumoto Yamaga, Wuhan Zall, Shenzhen FC, Seongnam FC, Al Wehda и Roeselare (дубль KSV Roeselare) в нескольких дивизионах.
+- Одинаковые названия в разных странах сохраняются как самостоятельные команды. Исправлено сопоставление исторических игроков по неоднозначным названиям; известный случай Rangers закреплён за шотландским клубом.
+- Миграция старых сохранений объединяет старые дубли клубов (включая Roeselare/KSV Roeselare) без сброса игроков, менеджеров и турнирных ссылок. Версия данных сохранения — 36.
+
+## v1.6.28 — Трансферный рынок и финансовая экономика
+
+- У завершивших карьеру игроков убрана рыночная стоимость из таблиц, профиля и трансферного интерфейса; внутренняя стоимость обнуляется. При возобновлении карьеры стоимость рассчитывается заново.
+- На экране сборных флаг показывается рядом с названием сборной и возле каждого игрока в её заявке.
+- Переработана кривая рыночной стоимости: ведущие футболисты теперь оцениваются существенно дороже, а верхний диапазон не обрезается на одном значении.
+- Увеличены бюджеты клубов и сезонные доходы; финансовые лимиты позволяют сильным клубам участвовать в крупных сделках.
+- В автоматическом рынке расширен пул игроков, способных сменить клуб; у ведущих футболистов может быть до четырёх конкурирующих предложений.
+- Профильный список предложений теперь учитывает покупательную способность, зарплатную нагрузку и финансовый уровень лиги, а не только близость OVR.
+- Автоматический поиск свободных агентов теперь включает сильных игроков и рассылает несколько предложений от подходящих клубов; у топ-футболистов могут конкурировать до пяти команд.
+- Клубы чаще продлевают контракты с ключевыми футболистами, снижая чрезмерный поток сильных свободных агентов.
+- Сохранения v1.6.27 мигрируют на dataVersion 23 с однократным повышением бюджетов без сброса прогресса.
+
+
+## v1.6.27 — Исправления симуляции, карьеры и турниров
+
+- Исправлено отображение главного игрока награды THE BEST.
+- Усилено влияние усталости на выбор состава и ротацию; повышен риск травм, добавлен более выраженный спад рейтинга.
+- Максимальный OVR ограничен 94; миграция исправляет прежние значения выше лимита.
+- Разделены молодёжная и взрослая статистика; игроки старше 21 года автоматически покидают молодёжный состав.
+- Добавлены аренды с возвратом футболиста по завершении сезона.
+- Переработаны трансферные сценарии, стартовые контракты и вероятность ухода игроков, долго выступающих за один клуб.
+- Добавлены расширенные отчёты матчей, замены, хронология событий и итоги серий пенальти.
+- Для кубковых турниров добавлены дополнительное время и серии пенальти; в двухматчевых противостояниях не используется правило выездного гола.
+- Для Лиги чемпионов с сезона 2024/25 реализован формат лигового этапа на 36 клубов и стыковые матчи.
+- В жеребьёвках добавлен отдельный фильтр международных клубных турниров; в коэффициентах отображаются флаги стран.
+- Команда сезона открывается на схеме поля; выбор футболиста ведёт в его профиль.
+- Добавлен поиск сборных; фильтры таблиц показывают только подходящие турниры.
+- Кнопка «Новая игра» создаёт отдельный мир и предлагает сохранить текущий; продолжение загружает сохранение.
+- Сохранения мигрируют на структуру данных v21 без сброса карьеры.
+
+## v1.6.26 — Переработка контрактов
+
+- В заголовке страницы «Футболисты» убран счётчик общей базы и реальных профилей. Сами игроки и данные базы сохранены.
+- Экран контрактов полностью обновлён: текущий договор, срок, зарплата в неделю/месяц/год, роль в составе и бонусные условия собраны в отдельные блоки.
+- Переговоры позволяют предложить срок от 1 до 5 лет, зарплату, роль, подписной бонус, премии за матч, гол, ассист и сухой матч, а также пункт об отступных.
+- Клуб отвечает принятием, встречными условиями или отказом; встречные предложения можно принять отдельно.
+- Отступные стали действующим условием: трансферный запрос использует установленную сумму, а клуб без нужного бюджета не получает сделку по цене ниже отступных.
+- Подписной бонус списывается при оформлении договора/трансфера; игровые премии учитываются в сезонных финансах клуба.
+- По окончании срока контракт автоматически продлевается клубом с учётом выступлений, роли, возраста, морали и финансовой нагрузки либо игрок становится свободным агентом.
+- В окне контрактов эмблемы клубов заменены компактными текстовыми монограммами; остальные эмблемы в игре сохранены.
+- Исправлена двойная обработка кнопок переговоров и принятия трансферных предложений.
+- Сохранения мигрируют на структуру контрактов v19 без сброса карьеры.
+
+## v1.6.25 — Большое обновление симулятора
+
+- THE BEST: снижен порог допуска до 6–7 матчей в зависимости от длины сезона и 360 минут; качество выступлений важнее простого количества матчей.
+- THE BEST: места и участники скрыты до объявления; добавлены объяснения итогового балла и позиционные критерии для вратарей, защитников, полузащитников и нападающих.
+- THE BEST: учитываются индивидуальная продуктивность, вклад в команду, стабильность, сила лиги, достижения клуба и игровое время; добавлена награда «Лучший клуб сезона».
+- Статистика: профиль разделяет карьерные итоги, статистику текущего сезона и показатели взрослой/молодёжной команд; завершённые сезоны сохраняются отдельно.
+- Потенциал полностью убран из интерфейса, импорта и расчётов; старые поля автоматически удаляются при миграции сохранения.
+- Переработаны развитие и спад OVR, частота трансферных предложений, репутация клубов, ротация и накопление усталости.
+- Дополнительные позиции выбираются отдельными переключателями; основная позиция не может быть выбрана повторно.
+- Добавлены 54 портрета футболистов и 14 новых эмблем клубов. Один дополнительный файл эмблемы «Атлетико Мадрид» сохранён как альтернативный вариант.
+- Эмблемы интегрированы в таблицы, матчи, трансферы, профили, награды и соревнования; сборные используют флаги. Для отсутствующих эмблем остаются текстовые заглушки.
+- Глобальный поиск из версии 1.6.24 сохранён.
+
+Примечание: рост и вес реальных игроков не менялись автоматически без сверки с надёжными источниками, чтобы не подставлять вымышленные значения.
+
+## Что изменилось
+- Удалён потенциал: развитие OVR зависит от возраста, игрового времени, формы, морали и средней оценки; скрытого предела роста больше нет.
+- Спад рейтинга привязан к возрасту и форме. У молодых игроков с регулярной практикой и хорошей статистикой больше возможностей для прогресса; игроки без игрового времени не растут автоматически.
+- Трансферный рынок стал избирательнее: учитываются уровень футболиста, сила клуба, возраст, игровое время, позиционная потребность, бюджет и география. Уменьшена вероятность автоматического принятия предложений.
+- Первоначальные контракты перестали массово заканчиваться уже в первом сезоне; первые предложения появляются точечно, а не тысячами.
+- Оптимизировано создание мира: убраны повторные полные проходы по базе игроков, составы заполняются по индексам. Это сокращает время запуска.
+- Скорректирован размер искусственно дополняемых составов и порядок позиций, чтобы даже небольшие составы имели центрального нападающего.
+- В стартовой базе нового мира — 905 уникальных профилей реальных футболистов сезона 2018/19. Повторяющиеся имена отфильтровываются при создании мира.
+- Сохранения предыдущих версий мигрируют без сброса карьеры. Для обновлённой структуры составов и исходных контрактов лучше создать новый мир.
+
+## Запуск
+Распакуйте архив и откройте `index.html`. Игра работает локально.
+
+## Сохранения
+Перед обновлением экспортируйте резервный JSON. Старые сохранения сохраняют игроков, трансферы и историю; обновлённые правила развития и трансферов применяются после загрузки. Новые размеры искусственно дополненных составов полностью применяются в новых мирах.
+
+
+## v1.6.23 — Реальная база игроков
+- В исторической базе 2018/19 теперь 1 000 уникальных реальных футболистов.
+- Добавлены 86 игроков из составов клубов Украины, Аргентины, Бразилии, Бельгии и MLS.
+- Старые сохранения автоматически получают отсутствующих игроков без дублирования уже существующих футболистов.
+- OVR новых записей — игровые оценки для баланса, а не официальные рейтинги Transfermarkt.
+
+
+## v1.6.23 — The Beast: новая церемония и следующий кандидат
+- Исправлено отображение главного участника церемонии: теперь экран показывает следующего кандидата, а после открытия всех мест — победителя (#1), а не постоянно #30.
+- Добавлена явная подпись следующего места и имени игрока, а после завершения отображается имя победителя.
+- Обновлено оформление The Beast: новая тёмная спортивная тема, более чёткая иерархия, адаптивные карточки и улучшенная контрастность.
+
+
+## v1.6.24 — Глобальный поиск
+- Добавлен поиск из верхней панели по клубам, лигам, футболистам, сборным и соревнованиям.
+- Результаты открывают карточку объекта или список состава/клубов.
+- Поддерживаются частичные совпадения, Enter, Escape и сочетание Ctrl/⌘ + K.
+- Адаптировано для мобильных экранов.
+
+
+## v1.6.29 — Awards, scouting and visual updates
+
+- Reduced goalkeeper dominance in the world goalkeeper award using a moderated, position-specific score based on clean sheets, saves, match ratings and player-of-the-match awards.
+- Added player portrait thumbnails to transfer entries.
+- Added a player-database filter for watched / unwatched players.
+- Added club crests to contract offer cards.
+- Expanded nationality flag aliases for country coefficients and national-team screens.
+- Reduced generated squad rating inflation and strengthened age/performance-related rating decline. Existing saves receive a one-time generated-player rating normalization (generated players above 88 OVR are brought to 88); real/historical players are not mass-downgraded.
+
+
+## v1.6.30 — Simulation completion and alphabetic citizenship
+
+- Fixed a fatal `ReferenceError` in `generateBeastAwards`: the goalkeeper award formula referenced a loop-local variable outside its scope. It now reads the goalkeeper production score from the candidate's stored components, allowing the season-finalization stage to complete.
+- Sorted citizenship options alphabetically in Russian in both the player filter and the new-player form.
+- Preserved the explicit end-of-season finalization flag during save migration. Older saves where fixtures finished but The Best crashed remain recoverable: after loading, the simulation screen offers season finalization instead of incorrectly marking the save as fully complete.
+- Bumped the save data version to 25; existing saves are migrated without deleting their leagues, players, or results.
+- Verified the full 2018/19 world-season flow, including league and cup completion, national tournaments, coefficient finalization, The Best awards, and club financial settlement; also verified partial-season pause/resume and single-league completion.
+
+
+## v1.6.31 — Simulation controls and The Best balance
+
+- Removed the in-progress “stop after the current week/round” button from the simulation progress panel. The pre-run option to stop at a selected week or round remains available.
+- Separated goalkeepers from the overall Best Player ranking; the general top 30 now contains outfield players only. Goalkeepers compete in their dedicated category.
+- Rebalanced outfield scoring by role, including goals, assists, defensive actions, form, team results, league strength and playing time.
+- Reworked goalkeeper scoring around average rating, per-match clean sheets and saves, team wins, player-of-the-match awards and playing time.
+- Team of the Season now selects its goalkeeper from the keeper ranking and selects ten outfield players independently by role, instead of searching only within the top 30 overall.
+- Bumped save data version to 26. If the current season was already fully finalized, its The Best result is recalculated while earlier award seasons remain intact.
+- Verified syntax, one-round match simulation, ranking role restrictions, complete 4-3-3 team selection, and migration of an already-finalized v1.6.30 save.
+
+
+## v1.6.32 — The Best: goalkeeper and outfield balance
+
+- Goalkeepers are included again in the shared Best Player award, alongside outfield players.
+- The dedicated Best Goalkeeper award remains separate.
+- Goalkeeper production is normalized to the same scoring scale as outfield roles; saves, clean sheets and goalkeeper match grades no longer dominate the overall award.
+- Match ratings use a capped goalkeeper save bonus and a smaller clean-sheet bonus.
+- Completed v1.6.31 saves regenerate the current season's The Best awards once, preserving earlier seasons and removing stale current-season The Best entries before recalculation.
+- Save data version: 27.
+
+
+## v1.6.33 — Transfer needs, loans, season stats and match reports
+
+- Fixed initial squad-role assignment: existing/default `Резерв` values no longer prevent automatic assignment of first-team, rotation and youth roles.
+- Transfer offers now account more strongly for positional depth and quality, style fit, player strengths/weaknesses, nationality and club financial capacity. Club offer loads have tighter per-window limits to reduce repeated offers from the same clubs.
+- Added active loan offers for under-21 reserves/youth players and players with insufficient match time. Loan terms preserve the parent club, wage share and return at season end; a loan filter and transfer-role filters are available in the transfer list.
+- Transfer records display the expected team role: `Основа`, `Ротация` or `Молодёжь` where age and squad need allow it.
+- Player profiles keep adult and youth seasonal statistics separate; career blocks now also show match totals. The mixed top-level match/goal/assist counters were removed to prevent combining senior and youth totals.
+- A half-season simulation leaves the winter transfer window open for negotiations. Explicit manual stop weeks do not trigger an extra winter-window opening.
+- Removed the redundant participant list from competition details.
+- Match reports can be opened from match results and competition logs; detailed event, substitution and performance data are preserved in compact competition match records.
+- Two-leg knockout ties are grouped with first and return legs, regulation score, extra-time score, final score and aggregate result. Extra-time results are no longer visually confused with the 90-minute score (e.g. 0:0 after 90 minutes followed by 1:1 in extra time).
+- Save data version: 28. Existing careers are migrated without deleting squads, match history or previous seasons.
+
+
+## v1.6.34 — winter market, role filters and match-score clarity
+
+- Transfer target selection now weighs club squad gaps by position, player strengths/weaknesses, nationality, tactical fit, club power and current squad load, reducing repeated offers to the same clubs.
+- Transfers are categorized by intended squad role: first team, rotation, and U21 youth where age permits; legacy reserve labels are displayed under rotation.
+- Contract and transfer negotiation forms no longer offer a youth role to players aged 21 or older; engine-side validation also enforces the age limit.
+- Player profile season and career statistics remain separated into senior and youth sections, including match counts.
+- Half-season simulation stops at the winter window, opens winter negotiations and transfer activity, and lets the user continue the season afterward.
+- Removed redundant participant listings from tournament detail views; tables remain the source of participant information.
+- Match report lookup checks regular results and competition/national tournament archives, and knockout match cards open the report.
+- Two-legged knockout displays show the 90-minute score, extra-time score, final score, penalties and aggregate separately. Match copy/export uses the same distinction.
+- Save data version raised to 29.
+
+
+## v1.6.35 — season archive, tournament browsing and visual refresh
+- Replaced the duplicate-looking tournament filters with a clear type selector, one tournament selector and clickable season archive chips.
+- Historical league tables are reconstructed from match records of the selected season instead of reusing the current live standings.
+- Added the supplied club crest pack and mapped its logo files into the club asset index.
+- Standardized crest containers and image `object-fit: contain` sizing so logos scale inside fixed boxes without stretching.
+- Redesigned the main simulation screen with a season header, live metrics and refreshed configuration/results panels.
+
+
+## v1.6.36 — contracts, match centre and knockout bracket
+- Expanded the player contract/transfer screen to generate up to six competing club offers per player during an open transfer window; existing market offers are topped up instead of suppressing additional options.
+- Removed the generic explanatory placeholder from match reports.
+- New match records store team-level match metrics: possession, xG, shots, shots on target, corners, fouls, offsides, passes and passing accuracy. These fields are copied into compact tournament match logs and appear in the match report.
+- Expanded match reports with a score narrative, team-stat comparison, player-by-player performance for both sides, event timeline and substitutions.
+- Reworked knockout seeding for non-power-of-two entry counts. Seeded byes now advance the bracket into standard round sizes, avoiding irregular 12/6-team stages.
+- Tournament details now group matches chronologically by round. Two-legged ties are displayed together with first and second legs; one-legged ties and finals display one match. The duplicate long match list is removed from knockout tournament details.
+- UEFA league-phase results are separated by round.
+- Save data version 30; existing v1.6.35 saves are migrated without resetting career progress.
+
+
+## v1.6.38 — The Best, OVR development without potential and Discord exports
+- The Best keeps goalkeepers and outfield players together in the overall award, with a separate goalkeeper award. The common score weighs individual output, form, minutes, club results, league position, trophy achievements and league quality.
+- League quality now blends the league/country tier with the country continental coefficient. Club win rate, points pace, table position and trophies have an explicit effect on the final score.
+- OVR development uses only observed career factors: age, appearances, minutes, average match rating, form, morale and club/league environment. There is no potential value, hidden player-specific ceiling or potential-based calculation.
+- The OVR growth curve slows sharply near elite ratings; age, poor form and low playing time increase the chance of decline. The normal rating ceiling remains 94.
+- Existing saved potential fields are deleted during migration and are never recreated. New players are created without such a field.
+- Expanded Discord-ready exports for player profiles, clubs, tables, transfers, coefficients, awards, match reports and world summaries. Player exports contain season senior/youth statistics, traits, form and career highlights; table exports now include headers and a compact code-block layout.
+- Save data version raised to 33. v1.6.36/v1.6.37 saves migrate without resetting career progress; current-season The Best is recalculated once for finalized saves while older award seasons remain intact.
+
+
+## v1.6.39 — searchable club selection during player creation
+
+- Added a club-name search field to the new-player creation form.
+- The club selector filters the complete club database as the user types; matching is case-insensitive and accent-insensitive.
+- The selected club remains available while changing the search query, and the no-club / create-amateur-club options remain available.
+- Club choices are alphabetically ordered for easier browsing when the search field is empty.
+- This is a user-interface-only change; save data version remains 33 and existing saves require no migration.
+
+
+## v1.6.40 — expanded player strengths and weaknesses
+
+- Player creation now supports up to 5 strengths and up to 5 weaknesses.
+- Trait selection keeps the point-balance rule: each strength costs 2 points and each weakness returns 1 point. Five strengths therefore require at least four weaknesses.
+- The trait normalizer now preserves up to five entries of each type and applies the same balance rule to imported players and existing saves.
+- The player Discord card copies up to five strengths and five weaknesses.
+- Save data version: 34. Existing careers are migrated without resetting match history or season progress.
+
+
+## v1.6.41 — loan career system
+
+- Added a dedicated career move selector: permanent transfer or player-requested loan.
+- Loan requests support a return date (end of the current, next or following season), wage contribution by the loan club, a loan fee, squad role and an optional buy option with a fixed fee.
+- Loan offers have their own negotiation panel; users can revise duration, wage share, loan fee, squad role and buy-option terms before accepting.
+- Active loans now have a management panel with the parent club, loan club, contract salary, wage split, return timing, early-return request and buy-option activation.
+- Early-return requests are processed on the next career-week progression. Normal contract/transfer offers are blocked while the player is on loan.
+- The owning club pays its remaining share of the player's wage; the loan club pays the agreed share. The loan fee is transferred when the loan is accepted.
+- Loan history, transfer list and Discord transfer export now show loan duration and wage split.
+- Existing automatic loan offers remain supported; older saved loan records receive safe fallback return dates.
+- Save data version raised to 35; existing careers are migrated without resetting progress.
