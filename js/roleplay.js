@@ -63,21 +63,22 @@
   };
   const makeRelative = (name,role,nationality='Не указано') => ({id:uid('rel'),name,role,nationality,avatar:avatar(name,role),relationship:role==='Отец'||role==='Мать'?'родитель':'родственник',trust:rand(55,90)});
   const generateFamily = (player,opts={}) => {
-    const family={parents:[],siblings:[],children:[]};
+    const family={parents:[],siblings:[],otherRelatives:[],children:[]};
     if(opts.parents!==false){
       family.parents.push(makeRelative(`${pick(nameFirst)} ${pick(nameLast)}`,'Отец',player.nationality));
       family.parents.push(makeRelative(`${pick(nameFirst)} ${pick(nameLast)}`,'Мать',player.nationality));
     }
-    if(opts.brother)family.siblings.push(makeRelative(`${pick(nameFirst)} ${pick(nameLast)}`,'Брат',player.nationality));
-    if(opts.sister)family.siblings.push(makeRelative(`${pick(nameFirst)} ${pick(nameLast)}`,'Сестра',player.nationality));
+    const add=(target,role,count)=>{for(let i=0;i<Math.floor(Math.max(0,Math.min(12,Number(count)||0)));i++){const r=makeRelative(`${pick(nameFirst)} ${pick(nameLast)}`,role,player.nationality);r.age=role==='Дедушка'||role==='Бабушка'?rand(62,84):role==='Дядя'||role==='Тётя'?rand(32,58):rand(16,45);target.push(r);}};
+    add(family.siblings,'Брат',opts.brothers??(opts.brother?1:0));add(family.siblings,'Сестра',opts.sisters??(opts.sister?1:0));
+    Object.entries(opts.otherCounts||{}).forEach(([role,count])=>add(family.otherRelatives,role,count));
     return family;
   };
   const seed = data => { if(!data.biography&&!data.biographyAnalysis&&!data.characterTraits&&!data.family&&!data.rp)return {}; return ({
     biography:String(data.biography||''), biographyAnalysis:data.biographyAnalysis||null,
     characterTraits:Array.isArray(data.characterTraits)?[...new Set(data.characterTraits.filter(x=>characterTraits.includes(x)))]:[],
-    family:data.family||{parents:[],siblings:[],children:[]}, relationships:Array.isArray(data.relationships)?data.relationships:[],
+    family:data.family||{parents:[],siblings:[],otherRelatives:[],children:[]}, relationships:Array.isArray(data.relationships)?data.relationships:[],
     languages:Array.isArray(data.languages)?data.languages:[], recoveryAttitude:data.recoveryAttitude||'normal',
-    rp:data.rp||{cash:Math.max(5000,Math.round((Number(data.wage)||500)*10)),lifestyle:'balanced',habits:[],addictions:[],debts:[],properties:[],vehicles:[],activities:[],sponsors:[],businesses:[],social:null,mediaHistory:[],nationalityCases:[],children:[],training:{leftFoot:20,rightFoot:80},fanRelations:65,clubRelations:65,languageProgress:{},positionFamiliarity:{},careerPath:'footballer',weeklyExpenses:0}
+    rp:data.rp||{cash:Math.max(5000,Math.round((Number(data.wage)||500)*10)),lifestyle:'balanced',habits:[],addictions:[],debts:[],properties:[],vehicles:[],activities:[],diaryEntries:[],sponsors:[],businesses:[],social:null,mediaHistory:[],nationalityCases:[],children:[],training:{leftFoot:20,rightFoot:80},fanRelations:65,clubRelations:65,languageProgress:{},positionFamiliarity:{},careerPath:'footballer',weeklyExpenses:0}
   }); };
   const lexicon = {
     ambition:['амбици','цель','мечт','побед','лучшим','троф','успех','карьер','вершин','докаж','ambition','goal','win','champion'],
@@ -219,17 +220,17 @@
   function ensure(player) {
     if(!player.biography)player.biography='';
     if(!Array.isArray(player.characterTraits))player.characterTraits=[];
-    if(!player.family)player.family={parents:[],siblings:[],children:[]};
-    ['parents','siblings','children'].forEach(k=>{if(!Array.isArray(player.family[k]))player.family[k]=[];});
+    if(!player.family)player.family={parents:[],siblings:[],otherRelatives:[],children:[]};
+    ['parents','siblings','otherRelatives','children'].forEach(k=>{if(!Array.isArray(player.family[k]))player.family[k]=[];});
     if(!Array.isArray(player.relationships))player.relationships=[];
     if(!Array.isArray(player.languages))player.languages=[];
     if(!player.rp||typeof player.rp!=='object')player.rp={};
     const rp=player.rp;
-    Object.assign(rp,{friends:Array.isArray(rp.friends)?rp.friends:[],cash:Number.isFinite(Number(rp.cash))?Number(rp.cash):Math.max(5000,Math.round((Number(player.wage)||500)*10)),lifestyle:rp.lifestyle||'balanced',habits:Array.isArray(rp.habits)?rp.habits:[],addictions:Array.isArray(rp.addictions)?rp.addictions:[],debts:Array.isArray(rp.debts)?rp.debts:[],properties:Array.isArray(rp.properties)?rp.properties:[],vehicles:Array.isArray(rp.vehicles)?rp.vehicles:[],activities:Array.isArray(rp.activities)?rp.activities:[],sponsors:Array.isArray(rp.sponsors)?rp.sponsors:[],businesses:Array.isArray(rp.businesses)?rp.businesses:[],mediaHistory:Array.isArray(rp.mediaHistory)?rp.mediaHistory:[],nationalityCases:Array.isArray(rp.nationalityCases)?rp.nationalityCases:[],children:Array.isArray(rp.children)?rp.children:[],languageProgress:rp.languageProgress||{},positionFamiliarity:rp.positionFamiliarity||{},training:rp.training||{leftFoot:player.foot==='Левая'?80:20,rightFoot:player.foot==='Правая'?80:20},fanRelations:Number.isFinite(Number(rp.fanRelations))?Number(rp.fanRelations):65,clubRelations:Number.isFinite(Number(rp.clubRelations))?Number(rp.clubRelations):65,careerPath:rp.careerPath||'footballer',weeklyExpenses:Number(rp.weeklyExpenses)||0});
+    Object.assign(rp,{friends:Array.isArray(rp.friends)?rp.friends:[],cash:Number.isFinite(Number(rp.cash))?Number(rp.cash):Math.max(5000,Math.round((Number(player.wage)||500)*10)),lifestyle:rp.lifestyle||'balanced',habits:Array.isArray(rp.habits)?rp.habits:[],addictions:Array.isArray(rp.addictions)?rp.addictions:[],debts:Array.isArray(rp.debts)?rp.debts:[],properties:Array.isArray(rp.properties)?rp.properties:[],vehicles:Array.isArray(rp.vehicles)?rp.vehicles:[],activities:Array.isArray(rp.activities)?rp.activities:[],diaryEntries:Array.isArray(rp.diaryEntries)?rp.diaryEntries:[],sponsors:Array.isArray(rp.sponsors)?rp.sponsors:[],businesses:Array.isArray(rp.businesses)?rp.businesses:[],mediaHistory:Array.isArray(rp.mediaHistory)?rp.mediaHistory:[],nationalityCases:Array.isArray(rp.nationalityCases)?rp.nationalityCases:[],children:Array.isArray(rp.children)?rp.children:[],languageProgress:rp.languageProgress||{},positionFamiliarity:rp.positionFamiliarity||{},training:rp.training||{leftFoot:player.foot==='Левая'?80:20,rightFoot:player.foot==='Правая'?80:20},fanRelations:Number.isFinite(Number(rp.fanRelations))?Number(rp.fanRelations):65,clubRelations:Number.isFinite(Number(rp.clubRelations))?Number(rp.clubRelations):65,careerPath:rp.careerPath||'footballer',weeklyExpenses:Number(rp.weeklyExpenses)||0});
     if(!player.recoveryAttitude)player.recoveryAttitude='normal';
     return player;
   }
-  function relativeCountry(player,country){const target=String(country||'').toLowerCase();return [...player.family.parents,...player.family.siblings].some(x=>String(x.nationality||'').toLowerCase()===target)||String(player.biography||'').toLowerCase().includes(target);}
+  function relativeCountry(player,country){const target=String(country||'').toLowerCase();return [...player.family.parents,...player.family.siblings,...(player.family.otherRelatives||[])].some(x=>String(x.nationality||'').toLowerCase()===target)||String(player.biography||'').toLowerCase().includes(target);}
   const countryLanguage = country => {
     const key=String(country||'').toLowerCase();
     if(/england|scotland|wales|ireland|united states|usa|canada|australia|англи|шотланд|уэльс|ирланд|сша|канада|австрал|северная ирландия/.test(key))return 'Английский';
@@ -264,7 +265,7 @@
       if(rp.habits.includes('Алкоголь')||rp.habits.includes('Ночные тусовки')){player.fatigue=Math.min(100,(Number(player.fatigue)||0)+2);player.morale=Math.max(20,(Number(player.morale)||65)-.2);}
       if(rp.habits.includes('Рекреационные наркотики')){player.form=Math.max(25,(Number(player.form)||65)-.25);player.morale=Math.max(15,(Number(player.morale)||65)-.15);}
       rp.addictions.forEach(addiction=>{if(rp.habits.includes(addiction.habit)){addiction.severity=Math.min(5,(Number(addiction.severity)||1)+.015);if(addiction.severity>=2&&Number(world.calendarWeek||0)%4===0){player.morale=Math.max(10,(Number(player.morale)||65)-.35);player.fatigue=Math.min(100,(Number(player.fatigue)||0)+.35);}}else addiction.severity=Math.max(0,(Number(addiction.severity)||1)-.08);});
-      const closeFamily=player.family.parents.length+player.family.siblings.length;if(closeFamily)player.morale=Math.min(100,(Number(player.morale)||65)+Math.min(.12,closeFamily*.025));
+      const closeFamily=player.family.parents.length+player.family.siblings.length+(player.family.otherRelatives||[]).length;if(closeFamily)player.morale=Math.min(100,(Number(player.morale)||65)+Math.min(.12,closeFamily*.025));
       if(rp.habits.includes('Восстановление и сон'))player.fatigue=Math.max(0,(Number(player.fatigue)||0)-3);
       if(player.recoveryAttitude==='strict')player.fatigue=Math.max(0,(Number(player.fatigue)||0)-1.4);
       if(player.recoveryAttitude==='poor')player.fatigue=Math.min(100,(Number(player.fatigue)||0)+1.2);
