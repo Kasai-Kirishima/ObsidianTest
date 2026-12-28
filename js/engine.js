@@ -1238,7 +1238,7 @@ window.FO_ENGINE = (() => {
         const assister=Math.random()<.72&&assistsPool.length?pick(assistsPool):null;
         scorer.stats.goals++;const scorerSplit=(Number(scorer.age)<21&&scorer.squadRole==='Молодёжь')?'youthStats':'seniorStats';scorer[scorerSplit]=scorer[scorerSplit]||{apps:0,minutes:0,goals:0,assists:0};scorer[scorerSplit].goals++;if(assister){assister.stats.assists++;const assistSplit=(Number(assister.age)<21&&assister.squadRole==='Молодёжь')?'youthStats':'seniorStats';assister[assistSplit]=assister[assistSplit]||{apps:0,minutes:0,goals:0,assists:0};assister[assistSplit].assists++;}
         if(matchStats.has(scorer))matchStats.get(scorer).goals++;if(assister&&matchStats.has(assister))matchStats.get(assister).assists++;
-        events.push({minute:rand(3,90),text:`${scorer.name} (${teamName})${assister?` · пас ${assister.name}`:''}`,type:'goal'});
+        const celebration=window.FO_RP?.goalCelebrationText?.(scorer)||scorer.rp?.goalCelebration||'';events.push({minute:rand(3,90),text:`${scorer.name} (${teamName})${assister?` · пас ${assister.name}`:''}${celebration?` · празднование: ${celebration.toLowerCase()}`:''}`,type:'goal',playerId:scorer.id,celebration});
       }
     };
     doGoals(homeSquad,hg,home.name);doGoals(awaySquad,ag,away.name);
@@ -1936,6 +1936,13 @@ window.FO_ENGINE = (() => {
     const currentWage=Math.max(100,Number(player.wage)||estimateWeeklyWage(player.rating,player.age,club));
     const requestedWage=Math.max(100,Math.round((Number(proposal.wage)||currentWage)/50)*50);
     const requestedTerms=normalizeContractTermsData(proposal);
+    // Prevent malformed or extreme bonus requests from creating runaway one-off liabilities.
+    requestedTerms.signingBonus=Math.min(requestedTerms.signingBonus,currentWage*12);
+    requestedTerms.appearanceBonus=Math.min(requestedTerms.appearanceBonus,currentWage*.75);
+    requestedTerms.goalBonus=Math.min(requestedTerms.goalBonus,currentWage*2.5);
+    requestedTerms.assistBonus=Math.min(requestedTerms.assistBonus,currentWage*1.8);
+    requestedTerms.cleanSheetBonus=Math.min(requestedTerms.cleanSheetBonus,currentWage*.8);
+    requestedTerms.releaseClause=Math.min(requestedTerms.releaseClause,Math.max(0,Number(player.value)||0)*2.5);
     const expected=estimateWeeklyWage(player.rating,player.age,club);
     const finance=clamp((Number(club.budget??estimateClubBudget(club))||.1)/(estimateClubBudget(club)||.1),.72,1.42);
     const performance=clamp(.94+(Number(player.morale||65)-65)*.002+(Number(player.stats?.avgRating||6.5)-6.5)*.035,.82,1.16);
@@ -2188,7 +2195,13 @@ window.FO_ENGINE = (() => {
       const finance=leagueFinanceFactor(club),power=Number(club.power)||60,pos=placements.get(club.id),placeFactor=pos?Math.max(0,(pos.total-pos.place+1)/pos.total):.5;
       const broadcast=(11+power*.12)*finance;
       const sporting=(5+15*placeFactor)*finance;
-      const sponsorship=(power*.09)*finance;
+      const baseSponsorship=(power*.09)*finance;
+      const seasonYear=seasonStartYear(world.season);
+      const dealActive=deal=>{if(!deal)return false;const until=Number(String(deal.untilSeason||'').split('/')[0])||0;return !until||seasonYear<=until;};
+      const sponsorDeals=Object.values(club.sponsors||{}).filter(deal=>dealActive(deal));
+      const kitIncome=dealActive(club.kitContract)?(Number(club.kitContract?.annualValue)||0):0;
+      const contractedSponsorship=(sponsorDeals.reduce((sum,deal)=>sum+(Number(deal.annualValue)||0),0)+kitIncome)/1_000_000*finance;
+      const sponsorship=baseSponsorship+contractedSponsorship;
       const trophies=(world.trophies||[]).filter(t=>t.season===season&&t.winnerClubId===club.id).length;
       const continental=(world.trophies||[]).some(t=>t.season===season&&t.winnerClubId===club.id&&t.category==='international-clubs')?6.5*finance:0;
       const prize=trophies*1.8*finance+continental;
@@ -2392,7 +2405,17 @@ window.FO_ENGINE = (() => {
     }
     (world.players||[]).forEach(player=>{if(player.rp||player.biography||player.characterTraits||player.family||player.languages||player.recoveryAttitude)window.FO_RP?.ensure?.(player);delete player.potential;delete player.fifaPotential;});
     const kitBrands=window.FO_RP?.kitBrands||['Adidas','Nike','Puma','Umbro','New Balance','Macron','Joma','Kappa','Hummel','Mizuno'];
-    world.clubs.forEach(club=>{if(!club.kitManufacturer)club.kitManufacturer=kitBrands[rand(0,kitBrands.length-1)];if(!club.kitContract)club.kitContract={brand:club.kitManufacturer,untilSeason:null,contractType:'Экипировка'};});
+    const commercialBrands=window.FO_RP?.commercialBrands||['Adidas','Nike','Puma','PlayStation','Coca-Cola','Pepsi','Red Bull','Samsung','Visa','Mastercard','Spotify','Panini'];
+    world.clubs.forEach(club=>{
+      if(!club.kitManufacturer)club.kitManufacturer=kitBrands[rand(0,kitBrands.length-1)];
+      if(!club.kitContract)club.kitContract={brand:club.kitManufacturer,untilSeason:null,contractType:'Экипировка',annualValue:Math.round((Number(club.power)||50)*12500)};else if(!Number(club.kitContract.annualValue))club.kitContract.annualValue=Math.round((Number(club.power)||50)*12500);
+      if(!club.sponsors||typeof club.sponsors!=='object'||Array.isArray(club.sponsors)){
+        const pool=commercialBrands.slice(),take=()=>pool.splice(rand(0,Math.max(0,pool.length-1)),1)[0]||null,power=Number(club.power)||50,base=power*power*1000;
+        const year=Number(String(world.season||'2018').slice(0,4))||2018;
+        const make=(brand,slot,mult)=>brand?{brand,slot,signedSeason:world.season,untilSeason:`${year+3}/${String(year+4).slice(-2)}`,contractYears:3,annualValue:Math.round(base*mult)}:null;
+        const titleBrand=take(),sleeveBrand=take(),arenaChance=Math.min(82,12+Math.max(0,power-55)*2.1),arenaBrand=Math.random()*100<arenaChance?take():null;club.sponsors={title:make(titleBrand,'Титульный',1),sleeve:make(sleeveBrand,'Рукав',.48),arena:make(arenaBrand,'Арена',.72)};
+      }else{club.sponsors.title=club.sponsors.title||null;club.sponsors.sleeve=club.sponsors.sleeve||null;club.sponsors.arena=club.sponsors.arena||null;}
+    });
     world.nationalKitManufacturers=world.nationalKitManufacturers||{};
     (D.nationalities||[]).forEach(country=>{if(!world.nationalKitManufacturers[country])world.nationalKitManufacturers[country]=kitBrands[rand(0,kitBrands.length-1)];});
     if(previousDataVersion<42){
@@ -2411,8 +2434,8 @@ window.FO_ENGINE = (() => {
         world.internationalQualificationUpdate='Новая схема квалификаций начнёт действовать со следующего сезона, чтобы не менять уже сыгранные международные матчи.';
       }
     }
-    world.rpBetaVersion=4;
-    world.dataVersion=42;
+    world.rpBetaVersion=5;
+    world.dataVersion=43;
     return world;
   }
   const PROMOTION_PAIRS=[

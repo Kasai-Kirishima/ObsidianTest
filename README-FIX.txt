@@ -1,1 +1,1 @@
-FutSim Obsidian 2.0.5 UI Overhaul Beta. Extract the complete folder and open index.html in a modern Chromium-based browser. Keep the assets, data, js, styles.css and styles-redesign.css files together.
+FutSim Obsidian 2.0.7 Visual Assets Beta. Распакуйте полный архив и откройте index.html. Сохраняйте папки assets, data, js и все файлы styles*.css. Все картинки локальные; подключение к интернету для запуска не требуется.

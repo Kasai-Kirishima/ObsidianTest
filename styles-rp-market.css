@@ -1,0 +1,22 @@
+/* RP finance, marketplace and club commercial slots — compact v2.0.7 layer */
+.rp-credit-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.rp-credit-summary>div{display:grid;gap:4px;padding:10px;border-radius:10px;background:rgba(5,13,18,.34);border:1px solid rgba(142,177,179,.13)}
+.rp-credit-summary small{font-size:9px;color:var(--muted,#90a1ad);letter-spacing:.08em;text-transform:uppercase}
+.rp-credit-summary b{font-size:14px;color:#e8f2ed;overflow-wrap:anywhere}
+.rp-collector-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:9px 0;border-top:1px solid rgba(166,188,184,.12)}
+.rp-collector-row>div{display:grid;gap:3px;min-width:0}.rp-collector-row b{font-size:11px}.rp-collector-row small{font-size:9px}.rp-collector-row>strong{font-size:11px;color:#f2bd83;white-space:nowrap}.rp-collector-row .btn{padding:6px 9px;font-size:10px}
+.rp-decision-card{padding:12px;border:1px solid rgba(177,194,183,.16);border-radius:12px;background:linear-gradient(115deg,rgba(31,53,51,.58),rgba(14,24,29,.6));display:grid;gap:10px}
+.rp-decision-card>div:first-child small{font-size:9px;letter-spacing:.1em;color:#9eb5ad}.rp-decision-card h4{font-size:15px;margin:4px 0}.rp-decision-card p{margin:0;color:var(--muted,#99a6b0);font-size:11px;line-height:1.45}
+.rp-decision-actions{display:flex;gap:7px;flex-wrap:wrap}.rp-decision-actions .btn{font-size:10px;padding:8px 10px}
+.rp-market-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:8px}
+.rp-market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.rp-market-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:9px;align-items:center;min-width:0;padding:8px;border:1px solid rgba(145,173,175,.14);border-radius:12px;background:rgba(7,16,20,.34);transition:transform .16s ease,border-color .16s ease}
+.rp-market-item:hover{transform:translateY(-2px);border-color:rgba(154,193,171,.38)}
+.rp-market-item>img{width:76px;height:76px;object-fit:cover;border-radius:9px;background:#101b1d}
+.rp-market-copy{display:grid;gap:4px;min-width:0}.rp-market-copy>small{font-size:8px;color:#9bb8aa;text-transform:uppercase;letter-spacing:.08em}.rp-market-copy>b{font-size:11px;line-height:1.25;min-height:28px}.rp-market-copy>strong{font-size:12px;color:#d8e7d9}.rp-market-copy .btn{font-size:9px;padding:6px 8px;justify-self:start}
+.rp-inventory-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid rgba(145,173,175,.1)}.rp-inventory-row>img{width:36px;height:36px;object-fit:cover;border-radius:7px}.rp-inventory-row>span{display:grid;gap:2px}.rp-inventory-row b{font-size:10px}.rp-inventory-row small{font-size:9px}
+.rp-celebration-art{height:84px;display:flex;justify-content:center;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse at 50% 100%,rgba(191,154,82,.16),transparent 68%),rgba(5,13,18,.3)}.rp-celebration-art img{height:140px;width:140px;object-fit:contain;margin-top:-25px;mix-blend-mode:screen;opacity:.9}
+.club-sponsor-editor{overflow:hidden}.club-sponsor-heading{display:flex;align-items:center;gap:12px;margin-bottom:10px}.club-sponsor-heading img{width:66px;height:66px;object-fit:cover;border-radius:10px}.club-sponsor-heading h4{margin:0 0 4px}.club-sponsor-heading small{color:var(--muted,#92a1aa)}.club-sponsor-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:11px}.club-sponsor-slots label{display:grid;gap:6px}.club-sponsor-slots label span{font-size:10px;font-weight:700;color:var(--muted,#9aabb1)}
+@media(max-width:1050px){.rp-market-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.rp-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-market-item{grid-template-columns:58px minmax(0,1fr);gap:7px}.rp-market-item>img{width:58px;height:58px}.rp-market-toolbar{grid-template-columns:1fr}.club-sponsor-slots{grid-template-columns:1fr}.rp-credit-summary b{font-size:12px}}
+@media(max-width:420px){.rp-market-grid{grid-template-columns:1fr}.rp-market-item{grid-template-columns:72px minmax(0,1fr)}.rp-market-item>img{width:72px;height:72px}.rp-credit-summary{gap:4px}.rp-credit-summary>div{padding:7px 6px}.rp-credit-summary b{font-size:10px}.rp-collector-row{grid-template-columns:minmax(0,1fr) auto}.rp-collector-row .btn{grid-column:1/-1;justify-self:start}}

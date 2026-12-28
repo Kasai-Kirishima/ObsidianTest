@@ -1,0 +1,59 @@
+/* FutSim Obsidian 2.0.7 — visual asset integration */
+/* Wide stadium photography and existing player/club art now carry the page hierarchy. */
+.page-intro{
+  position:relative;isolation:isolate;overflow:hidden;min-height:132px;
+  align-items:center!important;padding:19px 22px 17px!important;margin:0 0 20px!important;
+  border:1px solid rgba(147,179,154,.22)!important;border-radius:15px!important;
+  border-bottom:1px solid rgba(147,179,154,.22)!important;
+  background-color:#0d1a20;background-size:cover;background-position:center 52%;background-repeat:no-repeat;
+  box-shadow:0 13px 30px rgba(0,0,0,.18)
+}
+.page-intro:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(6,13,18,.78) 0%,rgba(7,16,20,.50) 46%,rgba(7,16,20,.10) 100%);pointer-events:none}
+.page-intro>div,.page-intro>button{position:relative;z-index:1}
+.page-intro .eyebrow{color:#b2c2b2!important;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.page-intro h1{text-shadow:0 3px 18px rgba(0,0,0,.4)}
+.page-intro .intro-icon{background:rgba(9,20,24,.76)!important;border-color:rgba(193,221,166,.42)!important;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+#page-players .page-intro{background-image:url("assets/banners/players.webp")}
+#page-clubs .page-intro{background-image:url("assets/banners/clubs.webp")}
+#page-leagues .page-intro{background-image:url("assets/banners/leagues.webp")}
+#page-transfers .page-intro{background-image:url("assets/banners/transfers.webp")}
+#page-tables .page-intro{background-image:url("assets/banners/tables.webp")}
+#page-draws .page-intro{background-image:url("assets/banners/draws.webp")}
+#page-national-teams .page-intro{background-image:url("assets/banners/national-teams.webp")}
+#page-coefficients .page-intro{background-image:url("assets/banners/coefficients.webp")}
+#page-awards .page-intro{background-image:url("assets/banners/awards.webp")}
+#page-news .page-intro{background-image:url("assets/banners/news.webp")}
+#page-rp .page-intro{background-image:url("assets/banners/rp-life.webp")}
+#page-watchlist .page-intro{background-image:url("assets/banners/watchlist.webp")}
+#page-settings .page-intro{background-image:url("assets/banners/settings.webp")}
+
+/* Home and season hubs use the panoramic night stadium image as a true scene, not a flat gradient. */
+.menu-stadium-card{background-image:linear-gradient(180deg,rgba(5,14,17,.23),rgba(4,12,16,.54)),url("assets/banners/stadium-night.webp")!important;background-size:cover!important;background-position:center 58%!important}
+.menu-stadium-card:before{background:linear-gradient(90deg,rgba(3,12,16,.2),transparent 60%),linear-gradient(180deg,rgba(2,9,14,.10) 15%,rgba(2,9,14,.54) 100%)!important}
+#page-dashboard .hero-panel{background-image:linear-gradient(90deg,rgba(7,15,20,.96) 0%,rgba(7,15,20,.79) 40%,rgba(7,15,20,.17) 100%),url("assets/banners/home-hero.webp")!important;background-size:cover!important;background-position:center!important}
+#page-dashboard .hero-art{opacity:.34;mix-blend-mode:screen}
+#page-simulation .simulation-hero{background-image:linear-gradient(90deg,rgba(8,18,21,.96) 0%,rgba(8,18,21,.76) 58%,rgba(8,18,21,.24) 100%),url("assets/banners/simulation.webp")!important;background-size:cover!important;background-position:center 55%!important}
+
+/* More art in the RP hub: player feature, finance and purchase categories. */
+.rp-panel-hero{background-image:linear-gradient(90deg,rgba(10,20,25,.95),rgba(10,20,25,.78)),url("assets/banners/rp-life.webp");background-size:cover;background-position:center}
+.rp-panel-hero .player-modal-avatar{box-shadow:0 0 0 3px rgba(184,243,107,.14),0 12px 28px rgba(0,0,0,.3)}
+.rp-market-item>img{object-fit:cover;box-shadow:inset 0 0 0 1px rgba(198,220,168,.16)}
+.rp-market-item{min-height:100px}
+.rp-market-item:hover>img{filter:saturate(1.12) brightness(1.07)}
+.rp-celebration-art{background-image:linear-gradient(90deg,rgba(5,13,18,.35),rgba(5,13,18,.1)),url("assets/banners/awards.webp");background-size:cover;background-position:center 60%}
+.club-sponsor-heading img{box-shadow:0 7px 18px rgba(0,0,0,.22)}
+
+/* Feature cards and photo tiles used in the economy, media and personal-life sections. */
+.rp-visual-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 13px}
+.rp-visual-tile{position:relative;overflow:hidden;min-height:94px;border:1px solid rgba(163,193,163,.18);border-radius:11px;background:#102027 center/cover no-repeat;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.rp-visual-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 15%,rgba(3,10,13,.78) 100%)}
+.rp-visual-tile span{position:absolute;z-index:1;left:10px;right:8px;bottom:9px;font-size:9px;letter-spacing:.08em;font-weight:850;color:#edf4eb;text-transform:uppercase}
+.rp-visual-tile.shop{background-image:url("assets/rp/market-daily.webp")}
+.rp-visual-tile.home{background-image:url("assets/rp/market-property.webp")}
+.rp-visual-tile.vehicle{background-image:url("assets/rp/market-vehicle.webp")}
+.rp-visual-tile.finance{background-image:url("assets/rp/market-credit.webp")}
+.rp-visual-tile.health{background-image:url("assets/rp/market-health.webp")}
+.rp-visual-tile.media{background-image:url("assets/rp/market-press.webp")}
+
+@media(max-width:900px){.page-intro{min-height:118px;padding:16px!important;background-position:60% center}.rp-visual-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.page-intro{min-height:105px}.page-intro h1{font-size:29px}.page-intro .intro-icon{display:none}.rp-visual-strip{gap:6px}.rp-visual-tile{min-height:75px}}
