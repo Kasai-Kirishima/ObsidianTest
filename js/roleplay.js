@@ -226,7 +226,11 @@
     if(!Array.isArray(player.languages))player.languages=[];
     if(!player.rp||typeof player.rp!=='object')player.rp={};
     const rp=player.rp;
-    Object.assign(rp,{friends:Array.isArray(rp.friends)?rp.friends:[],cash:Number.isFinite(Number(rp.cash))?Number(rp.cash):Math.max(5000,Math.round((Number(player.wage)||500)*10)),lifestyle:rp.lifestyle||'balanced',habits:Array.isArray(rp.habits)?rp.habits:[],addictions:Array.isArray(rp.addictions)?rp.addictions:[],debts:Array.isArray(rp.debts)?rp.debts:[],properties:Array.isArray(rp.properties)?rp.properties:[],vehicles:Array.isArray(rp.vehicles)?rp.vehicles:[],activities:Array.isArray(rp.activities)?rp.activities:[],diaryEntries:Array.isArray(rp.diaryEntries)?rp.diaryEntries:[],sponsors:Array.isArray(rp.sponsors)?rp.sponsors:[],businesses:Array.isArray(rp.businesses)?rp.businesses:[],mediaHistory:Array.isArray(rp.mediaHistory)?rp.mediaHistory:[],nationalityCases:Array.isArray(rp.nationalityCases)?rp.nationalityCases:[],children:Array.isArray(rp.children)?rp.children:[],languageProgress:rp.languageProgress||{},positionFamiliarity:rp.positionFamiliarity||{},training:rp.training||{leftFoot:player.foot==='Левая'?80:20,rightFoot:player.foot==='Правая'?80:20},fanRelations:Number.isFinite(Number(rp.fanRelations))?Number(rp.fanRelations):65,clubRelations:Number.isFinite(Number(rp.clubRelations))?Number(rp.clubRelations):65,careerPath:rp.careerPath||'footballer',weeklyExpenses:Number(rp.weeklyExpenses)||0});
+    Object.assign(rp,{friends:Array.isArray(rp.friends)?rp.friends:[],cash:Number.isFinite(Number(rp.cash))?Number(rp.cash):Math.max(5000,Math.round((Number(player.wage)||500)*10)),lifestyle:rp.lifestyle||'balanced',habits:Array.isArray(rp.habits)?rp.habits:[],addictions:Array.isArray(rp.addictions)?rp.addictions:[],debts:Array.isArray(rp.debts)?rp.debts:[],properties:Array.isArray(rp.properties)?rp.properties:[],vehicles:Array.isArray(rp.vehicles)?rp.vehicles:[],activities:Array.isArray(rp.activities)?rp.activities:[],diaryEntries:Array.isArray(rp.diaryEntries)?rp.diaryEntries:[],sponsors:Array.isArray(rp.sponsors)?rp.sponsors:[],businesses:Array.isArray(rp.businesses)?rp.businesses:[],mediaHistory:Array.isArray(rp.mediaHistory)?rp.mediaHistory:[],nationalityCases:Array.isArray(rp.nationalityCases)?rp.nationalityCases:[],children:Array.isArray(rp.children)?rp.children:[],languageProgress:rp.languageProgress||{},positionFamiliarity:rp.positionFamiliarity||{},training:rp.training||{leftFoot:player.foot==='Левая'?80:20,rightFoot:player.foot==='Правая'?80:20},fanRelations:Number.isFinite(Number(rp.fanRelations))?Number(rp.fanRelations):65,clubRelations:Number.isFinite(Number(rp.clubRelations))?Number(rp.clubRelations):65,careerPath:rp.careerPath||'footballer',weeklyExpenses:Number(rp.weeklyExpenses)||0,relationshipStyle:rp.relationshipStyle||'monogamy',international:rp.international&&typeof rp.international==='object'?rp.international:{currentTeam:player.nationalTeam||null,squadType:null,caps:0,goals:0,assists:0,callups:0,staffRelations:65,pendingCallup:null,history:[],declinedUntilWeek:0,lastSelectionCheckWeek:0},legalCase:rp.legalCase||null,crimeHistory:Array.isArray(rp.crimeHistory)?rp.crimeHistory:[],prisonWeeksRemaining:Math.max(0,Number(rp.prisonWeeksRemaining)||0),offFieldHistory:Array.isArray(rp.offFieldHistory)?rp.offFieldHistory:[]});
+    const intl=rp.international;
+    Object.assign(intl,{currentTeam:intl.currentTeam||player.nationalTeam||null,squadType:intl.squadType||null,caps:Number(intl.caps)||0,goals:Number(intl.goals)||0,assists:Number(intl.assists)||0,callups:Number(intl.callups)||0,staffRelations:Number.isFinite(Number(intl.staffRelations))?Number(intl.staffRelations):65,pendingCallup:intl.pendingCallup||null,history:Array.isArray(intl.history)?intl.history:[],declinedUntilWeek:Number(intl.declinedUntilWeek)||0,lastSelectionCheckWeek:Number(intl.lastSelectionCheckWeek)||0});
+    if(rp.prisonWeeksRemaining>0)player.isInPrison=true;
+    else if(player.isInPrison)player.isInPrison=false;
     if(!player.recoveryAttitude)player.recoveryAttitude='normal';
     return player;
   }
@@ -251,8 +255,38 @@
   };
   function weeklyUpdate(world) {
     (world.players||[]).forEach(player=>{
-      if(!player.rp&&!player.biography&&!player.characterTraits&&!player.family&&!player.languages&&!player.recoveryAttitude)return;
-      ensure(player);if(player.isRetired)return;const rp=player.rp;
+      const rpEligible=player.source==='custom'||player.biography||player.characterTraits?.length||player.family||player.rp||player.languages||player.recoveryAttitude;
+      if(!rpEligible)return;
+      ensure(player);if(player.isRetired)return;const rp=player.rp,week=Number(world.calendarWeek)||0;
+      // Incarceration is a time-based career interruption; it ends automatically.
+      if(rp.prisonWeeksRemaining>0){rp.prisonWeeksRemaining=Math.max(0,rp.prisonWeeksRemaining-1);player.isInPrison=rp.prisonWeeksRemaining>0;if(rp.prisonWeeksRemaining===0){player.isInPrison=false;rp.legalCase=rp.legalCase||{};rp.legalCase.status='Освобождён';rp.activities.unshift({id:uid('act'),week,season:world.season,title:'Освобождение из места заключения',detail:'Игрок отбыл назначенный срок и может возвращаться к футбольной карьере.'});if(window.FO_ENGINE?.addNews)window.FO_ENGINE.addNews(world,'player',`${player.name} вышел на свободу`,`${player.name} отбыл назначенный срок и сможет вернуться к тренировкам и матчам.`,{playerId:player.id,type:'legal'});}}
+      // Off-field medical events are separate from match injuries, but use the same
+      // unavailability timer so squad selection and recovery stay consistent.
+      if(!player.injury&&!player.isInPrison){
+        const riskyLifestyle=rp.habits.some(h=>['Алкоголь','Ночные тусовки','Курение','Рекреационные наркотики'].includes(h));
+        const injuryChance=.00135+(riskyLifestyle ? .00065 : 0)+(player.recoveryAttitude==='poor' ? .00035 : 0)+(Number(player.fatigue||0)>82 ? .00045 : 0);
+        const illnessChance=.0021+(riskyLifestyle ? .00045 : 0)+(player.recoveryAttitude==='poor' ? .00025 : 0);
+        const roll=Math.random();let condition=null,kind=null,weeks=0;
+        if(roll<injuryChance){kind='injury';condition=pick(['Бытовая травма вне поля','Растяжение во время отдыха','Повреждение после неудачного падения','Травма в повседневной жизни']);weeks=rand(1,6);}
+        else if(roll<injuryChance+illnessChance){kind='illness';condition=pick(['ОРВИ','Грипп','Пищевое отравление','Вирусное заболевание','Сильная аллергическая реакция']);weeks=rand(1,3);}
+        if(condition){player.injury=condition;player.injuryWeeksRemaining=weeks;player.offFieldCondition={kind,description:condition,weeks,season:world.season,week,source:'off-field'};player.injuryHistory=Array.isArray(player.injuryHistory)?player.injuryHistory:[];player.injuryHistory.unshift({season:world.season,week,description:condition,weeks,source:'off-field',occurredAt:Date.now()});rp.offFieldHistory.unshift({kind,description:condition,weeks,season:world.season,week});rp.offFieldHistory=rp.offFieldHistory.slice(0,30);rp.activities.unshift({id:uid('act'),week,season:world.season,title:kind==='illness'?'Заболевание вне поля':'Травма вне поля',detail:`${condition}. Пропуск ориентировочно ${weeks} нед.`});if(window.FO_ENGINE?.addNews)window.FO_ENGINE.addNews(world,'player',kind==='illness'?`${player.name} заболел вне футбольного поля`:`${player.name} получил травму вне футбола`,`${condition}. Ожидаемый срок восстановления — около ${weeks} нед.`,{playerId:player.id,type:'off-field-health'});}
+      }
+      // National-team selection windows: invite eligible custom/RP players at intervals.
+      const intl=rp.international;
+      intl.history=Array.isArray(intl.history)?intl.history:[];
+      if(intl.pendingCallup&&week>Number(intl.pendingCallup.expiresWeek||week+2)){intl.history.unshift({season:world.season,week,country:intl.pendingCallup.country,squadType:intl.pendingCallup.squadType,status:'Вызов истёк'});rp.activities.unshift({id:uid('act'),week,season:world.season,title:'Истёк срок ответа на вызов',detail:`Приглашение от сборной ${intl.pendingCallup.country} больше не действительно.`});intl.pendingCallup=null;}
+      if(rp.prisonWeeksRemaining>0)player.isInPrison=true;
+      if(!intl.pendingCallup&&!player.isInPrison&&!player.injury&&player.nationality&&player.nationality!=='Не указано'&&player.age>=16&&week>=4&&week%8===0&&week>=Number(intl.declinedUntilWeek||0)&&week>Number(intl.lastSelectionCheckWeek||0)){
+        intl.lastSelectionCheckWeek=week;
+        const youth=player.age<=21,eligiblePool=(world.players||[]).filter(x=>!x.isRetired&&x.id!==player.id&&String(x.nationality||'')===String(player.nationality||'')&&(youth?Number(x.age)>=16&&Number(x.age)<=21:Number(x.age)>=18));
+        const average=eligiblePool.length?eligiblePool.reduce((sum,x)=>sum+(Number(x.rating)||0),0)/eligiblePool.length:58;
+        const threshold=youth?Math.max(52,average-5):Math.max(58,average-2);
+        const playerRank=1+eligiblePool.filter(x=>Number(x.rating||0)>Number(player.rating||0)).length;
+        if(Number(player.rating||0)>=threshold&&(playerRank<=42||Number(player.rating||0)>=average+8)){
+          const formBonus=(Number(player.form||65)-65)*.006,qualityBonus=(Number(player.rating||0)-average)*.018,staffBonus=(Number(intl.staffRelations||65)-65)*.004,callChance=Math.max(.08,Math.min(.82,.26+formBonus+qualityBonus+staffBonus));
+          if(Math.random()<callChance){const callup={id:uid('callup'),country:player.nationality,squadType:youth?'Молодёжная сборная':'Основная сборная',ageBand:youth?'U-21':'Взрослая',season:world.season,week,expiresWeek:week+2,status:'Ожидает ответа',competition:youth?'Молодёжное международное окно':'Международное окно'};intl.pendingCallup=callup;rp.activities.unshift({id:uid('act'),week,season:world.season,title:'Вызов в национальную сборную',detail:`${callup.squadType} ${callup.country} приглашает игрока в расположение команды.`});if(window.FO_ENGINE?.addNews)window.FO_ENGINE.addNews(world,'national',`${player.name} получил вызов в сборную ${callup.country}`,`${callup.squadType} пригласила футболиста. Игроку предстоит подтвердить участие или отказаться от вызова.`,{playerId:player.id,type:'national-callup'});}
+        }
+      }
       const style=lifestyles[rp.lifestyle]||lifestyles.balanced;
       let income=Math.round(Number(rp.weeklyPassiveIncome)||0),outgo=style.weekly;
       rp.businesses.forEach(b=>{if(b.active!==false)income+=Number(b.weeklyIncome)||0;});
@@ -262,6 +296,7 @@
       rp.properties.forEach(x=>{if(x.mode==='rent')outgo+=Number(x.weeklyCost)||0;});
       rp.vehicles.filter(x=>x.mode==='rent').forEach(x=>{outgo+=Number(x.weeklyCost)||0;});
       rp.cash+=income-outgo;rp.weeklyExpenses=outgo;rp.lastWeeklyIncome=income;
+      if(player.isInPrison){player.morale=Math.max(5,(Number(player.morale)||65)-.9);rp.clubRelations=Math.max(0,(Number(rp.clubRelations)||65)-.2);}
       if(rp.habits.includes('Алкоголь')||rp.habits.includes('Ночные тусовки')){player.fatigue=Math.min(100,(Number(player.fatigue)||0)+2);player.morale=Math.max(20,(Number(player.morale)||65)-.2);}
       if(rp.habits.includes('Рекреационные наркотики')){player.form=Math.max(25,(Number(player.form)||65)-.25);player.morale=Math.max(15,(Number(player.morale)||65)-.15);}
       rp.addictions.forEach(addiction=>{if(rp.habits.includes(addiction.habit)){addiction.severity=Math.min(5,(Number(addiction.severity)||1)+.015);if(addiction.severity>=2&&Number(world.calendarWeek||0)%4===0){player.morale=Math.max(10,(Number(player.morale)||65)-.35);player.fatigue=Math.min(100,(Number(player.fatigue)||0)+.35);}}else addiction.severity=Math.max(0,(Number(addiction.severity)||1)-.08);});
