@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090b10" />
-  <title>FutSim Obsidian — RP Beta 2.0.4 · Season 2018/19</title>
+  <title>FutSim Obsidian — UI Overhaul Beta 2.0.5 · Season 2018/19</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-redesign.css" />
 </head>
 <body>
   <div id="mainMenu" class="main-menu">
@@ -15,39 +16,42 @@
           <div class="brand-mark">FO</div>
           <div><div class="brand-name">FUTSIM <span>OBSIDIAN</span></div><div class="brand-sub">WORLD FOOTBALL SIMULATOR</div></div>
         </div>
-        <div class="menu-season">HISTORICAL DATABASE <b>2018/19</b> · VERSION 2.0.4 RP BETA</div>
+        <div class="menu-season">HISTORICAL DATABASE <b>2018/19</b> · VERSION 2.0.5 UI BETA</div>
       </div>
       <section id="menuHome" class="menu-view active">
         <div class="menu-home-grid">
           <div class="menu-home-copy">
-            <div class="menu-home-kicker"><span class="live-dot"></span> FOOTBALL UNIVERSE · 2018/19</div>
+            <div class="menu-home-kicker"><span class="live-dot"></span> FOOTBALL UNIVERSE <b>·</b> SEASON 2018/19</div>
             <div class="menu-home-title">FUTSIM <span>OBSIDIAN</span></div>
-            <div class="menu-home-tags"><span>GLOBAL SIMULATION</span><i></i><span>PLAYER CAREER</span><i></i><span>ROLEPLAY</span></div>
+            <div class="menu-home-tags"><span>WORLD SIMULATION</span><i></i><span>PLAYER CAREER</span><i></i><span>ROLEPLAY</span></div>
+            <p class="menu-home-caption">Создай футбольный мир. Напиши собственную карьеру.</p>
             <div class="main-menu-actions">
-              <button class="main-menu-choice primary" id="startGameBtn"><span class="menu-choice-icon">＋</span><span class="menu-choice-copy"><b>Новая вселенная</b><small>Запустить футбольный мир</small></span><i>↗</i></button>
-              <button class="main-menu-choice" id="continueWorldBtn"><span class="menu-choice-icon">▶</span><span class="menu-choice-copy"><b>Продолжить</b><small>Вернуться к карьере</small></span><i>↗</i></button>
-              <button class="main-menu-choice" id="openSavesBtn"><span class="menu-choice-icon">▤</span><span class="menu-choice-copy"><b>Сохранения</b><small>Слоты и резервные копии</small></span><i>↗</i></button>
-              <button class="main-menu-choice" id="openSettingsBtn"><span class="menu-choice-icon">⚙</span><span class="menu-choice-copy"><b>Настройки</b><small>Интерфейс и данные</small></span><i>↗</i></button>
+              <button class="main-menu-choice primary" id="startGameBtn"><span class="menu-choice-icon">＋</span><span class="menu-choice-copy"><b>Новая карьера</b><small>Создать футбольную вселенную</small></span><i>↗</i></button>
+              <button class="main-menu-choice" id="continueWorldBtn"><span class="menu-choice-icon">▶</span><span class="menu-choice-copy"><b>Продолжить</b><small>Открыть последнее сохранение</small></span><i>↗</i></button>
+              <button class="main-menu-choice" id="openSavesBtn"><span class="menu-choice-icon">▤</span><span class="menu-choice-copy"><b>Сохранения</b><small>Управление игровыми мирами</small></span><i>↗</i></button>
+              <button class="main-menu-choice" id="openSettingsBtn"><span class="menu-choice-icon">⚙</span><span class="menu-choice-copy"><b>Настройки</b><small>Вид и параметры игры</small></span><i>↗</i></button>
             </div>
             <div class="menu-world-foot" id="menuWorldMeta">Мир не загружен</div>
           </div>
           <aside class="menu-home-showcase">
-            <div class="menu-showcase-head"><span>WORLD FOOTBALL</span><b>SEASON 18/19</b></div>
-            <div class="menu-showcase-match">
-              <div class="menu-showcase-label"><span>GLOBAL MATCH CENTER</span><span class="menu-live-mark">● ARCHIVE</span></div>
-              <div class="menu-matchup">
-                <div class="menu-team-mark">FC</div><div class="menu-team-name">CLUBS</div>
-                <strong>— <small>:</small> —</strong>
-                <div class="menu-team-mark national">NT</div><div class="menu-team-name">NATIONS</div>
+            <div class="menu-showcase-head"><span>THE WORLD IS YOURS</span><b>2018 / 19</b></div>
+            <div class="menu-stadium-card menu-feature-card">
+              <img class="menu-feature-player" src="assets/players/Kylian Mbappe.webp" alt="" aria-hidden="true">
+              <div class="menu-stadium-lights"></div>
+              <div class="menu-stadium-tag"><span>SEASON FEATURE</span><span>2018 / 19</span></div>
+              <div class="menu-feature-copy">
+                <span class="menu-feature-kicker">THE NEXT GENERATION</span>
+                <div class="menu-stadium-title">OWN<br><span>THE GAME.</span></div>
+                <div class="menu-feature-sub">EVERY MATCH. EVERY DECISION. YOUR LEGACY.</div>
               </div>
-              <div class="menu-match-footer"><span>Лиги и кубки</span><span>Сборные мира</span></div>
+              <div class="menu-stadium-footer"><span>GLOBAL FOOTBALL SIMULATOR</span><span>FUTSIM OS</span></div>
             </div>
             <div class="menu-showcase-grid">
               <div><b>01</b><span>СИМУЛЯЦИЯ</span></div>
               <div><b>02</b><span>КАРЬЕРА</span></div>
               <div><b>03</b><span>RP-МИР</span></div>
             </div>
-            <div class="menu-showcase-bottom"><span class="menu-showcase-ball">◉</span><span>YOUR FOOTBALL STORY STARTS HERE</span></div>
+            <div class="menu-showcase-bottom"><span class="menu-showcase-ball">◉</span><span>YOUR STORY. YOUR RULES.</span></div>
           </aside>
         </div>
       </section>
@@ -112,7 +116,7 @@
       <div class="sidebar-bottom">
         <div class="save-indicator"><span class="save-pulse"></span><span id="saveState">Локальное сохранение включено</span></div>
         <button class="nav-item" data-page="settings"><span class="nav-symbol">⚙</span> Настройки и данные</button>
-        <div class="sidebar-version">OBSIDIAN BUILD <b>2.0.4 BETA</b></div>
+        <div class="sidebar-version">OBSIDIAN BUILD <b>2.0.5 UI BETA</b></div>
       </div>
     </aside>
 

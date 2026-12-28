@@ -1,4 +1,4 @@
-# FutSim Obsidian 2.0.4 Beta — RP и международная карьера
+# FutSim Obsidian 2.0.5 Beta — RP и международная карьера
 
 > Бета-ветка на базе v1.6.51. Существующая футбольная симуляция, историческая база, трансферы, турниры и сохранения остаются в проекте.
 
@@ -378,7 +378,7 @@
 
 Медицинские события и уголовные последствия являются игровыми вероятностными механиками, а не медицинской или юридической симуляцией. Шансы сбалансированы для беты и могут корректироваться.
 
-## v2.0.4 — Переработка интерфейса и рейтинги лиг
+## v2.0.5 — Переработка интерфейса и рейтинги лиг
 
 - Полностью перестроен стартовый экран: быстрый запуск, продолжение карьеры, сохранения и настройки собраны в одном футбольном хабе.
 - Упрощена навигация, добавлен отдельный каталог лиг; длинные пояснительные описания заголовков страниц убраны.
@@ -397,3 +397,13 @@
 - Версия данных сохранения повышена до 42.
 
 Рейтинги IFFHS/UEFA в этой версии — исторические данные для игрового мира 2018/19 (IFFHS за 2017 год и коэффициенты UEFA после сезона 2016/17), не текущие рейтинги 2026 года.
+
+
+## 2.0.5 — UI Overhaul Beta
+
+- Rebuilt the title screen with a stadium/pitch presentation and clearer New Career / Continue / Saves / Settings actions.
+- Reworked the global visual system across the navigation, page headers, panels, cards, filters, tables, forms, modals, transfer lists, news, national-team and RP screens.
+- Unified spacing, typography, border contrast, active navigation states, button hierarchy and responsive layouts.
+- Preserved existing page IDs, action IDs, data structures and JavaScript event hooks.
+- Shortened page helper copy; section names, values and controls remain visible.
+- Design references: EA SPORTS FC Career Mode hub/task-list and social-feed presentation; Football Manager squad/tactics information density and clear section navigation. The implementation is an original layout, not a copied game interface.

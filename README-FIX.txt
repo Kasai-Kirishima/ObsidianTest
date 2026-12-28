@@ -1,2 +1,1 @@
-FutSim Obsidian 2.0 Beta — RP systems added on top of v1.6.51.
-Open index.html in a modern browser. All existing game data and previous systems are retained.
+FutSim Obsidian 2.0.5 UI Overhaul Beta. Extract the complete folder and open index.html in a modern Chromium-based browser. Keep the assets, data, js, styles.css and styles-redesign.css files together.
