@@ -1033,7 +1033,7 @@ window.FO_ENGINE = (() => {
       players.push(p);playersByClub.get(club.id).push(p);
     }
     players.forEach(p=>{p.nationality=canonicalNationality(p.nationality);});
-    const world={season:'2018/19',seasonNumber:1,calendarWeek:0,rounds:{},results:[],transfers:[],news:[],awards:[],trophies:[],clubs,players,careerPlayerId:null,activeMode:'simulation',lastSimulation:null,history:[],retiredPlayers:[],countryCoefficients:{},clubCoefficients:{},continentalHistory:[],drawHistory:[],competitions:[],managers:[],transferWindow:null,transferWindowsLog:[],createdAt:Date.now(),dataVersion:42,globalWorldSeasonComplete:false};
+    const world={season:'2018/19',seasonNumber:1,calendarWeek:0,rounds:{},results:[],transfers:[],news:[],awards:[],trophies:[],clubs,players,careerPlayerId:null,activeMode:'simulation',lastSimulation:null,history:[],retiredPlayers:[],countryCoefficients:{},clubCoefficients:{},continentalHistory:[],drawHistory:[],competitions:[],managers:[],transferWindow:null,transferWindowsLog:[],createdAt:Date.now(),dataVersion:44,globalWorldSeasonComplete:false};
     // Ensure one balanced squad per club in a single indexed pass. This avoids repeatedly
     // filtering the entire 40k-player world while constructing the initial database.
     ensureWorldSquads(world);
@@ -2434,8 +2434,8 @@ window.FO_ENGINE = (() => {
         world.internationalQualificationUpdate='Новая схема квалификаций начнёт действовать со следующего сезона, чтобы не менять уже сыгранные международные матчи.';
       }
     }
-    world.rpBetaVersion=5;
-    world.dataVersion=43;
+    world.rpBetaVersion=6;
+    world.dataVersion=44;
     return world;
   }
   const PROMOTION_PAIRS=[

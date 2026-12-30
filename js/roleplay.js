@@ -1,4 +1,4 @@
-/* FutSim Obsidian v2.0.7 beta — role-play data and lightweight simulation layer. */
+/* FutSim Obsidian v2.0.8 beta — role-play data and lightweight simulation layer. */
 (() => {
   const characterTraits = [
     'Амбициозный','Дисциплинированный','Трудолюбивый','Командный игрок','Лидер','Верный','Скромный','Спокойный','Терпеливый','Решительный',
@@ -50,7 +50,16 @@
   const goalCelebrations = [
     'Указать на небо','Слайд на коленях','Прыжок и разворот','Показать имя на спине','Руки-крылья','Танец','Сердце трибунам','Сесть на газон','Праздновать с партнёрами','Спокойный жест','Кулак вверх','Поцеловать эмблему'
   ];
-  const creditPolicy = {hardCap:500000,microCap:2500,personalSponsorLimit:3};
+  // Credit policy is deliberately strict: two bank loans plus one microloan,
+  // with a hard ceiling shared by every outstanding debt.
+  const creditPolicy = {hardCap:200000,microCap:2500,bankLoanCap:100000,maxActiveLoans:3,maxBankLoans:2,maxMicroLoans:1,personalSponsorLimit:3};
+  const filmRoles = {
+    cameo:{label:'Эпизодическая роль',duration:[3,5],feeBase:2500,feePerRating:120,weeklyFatigue:1.0,weeklyFormLoss:.18},
+    supporting:{label:'Роль второго плана',duration:[5,8],feeBase:8000,feePerRating:250,weeklyFatigue:1.6,weeklyFormLoss:.28},
+    lead:{label:'Главная роль',duration:[8,12],feeBase:25000,feePerRating:650,weeklyFatigue:2.4,weeklyFormLoss:.42},
+    series:{label:'Роль в сериале',duration:[10,14],feeBase:18000,feePerRating:450,weeklyFatigue:2.0,weeklyFormLoss:.34}
+  };
+  const filmTitles = ['Последний свисток','За пределами поля','Город победителей','Вторая половина','Цена мечты','Один шанс','Дорога домой','Новая глава'];
   const marketplace = [
     {id:'water',name:'Бутылка воды',category:'Повседневное',price:4,asset:'market-daily',effect:{morale:0}},
     {id:'coffee',name:'Кофе навынос',category:'Повседневное',price:5,asset:'market-daily',effect:{morale:1}},
@@ -101,6 +110,24 @@
   ];
   const collectionAgencies = ['Northstar Recovery','Crown Debt Services','Atlas Collect','Mercury Collections'];
   function creditLimit(player){return Math.min(creditPolicy.hardCap,Math.max(5000,Math.round(Math.max(500,Number(player?.wage)||500)*100)));}
+  function debtSummary(player,rp=player?.rp){
+    const debts=Array.isArray(rp?.debts)?rp.debts:[],active=debts.filter(d=>Number(d?.balance)>0);
+    const totalDebt=active.reduce((sum,d)=>sum+Math.max(0,Number(d.balance)||0),0);
+    const microLoans=active.filter(d=>d.kind==='micro').length,bankLoans=active.filter(d=>d.kind!=='micro').length;
+    const totalLimit=creditLimit(player);
+    return {activeLoans:active.length,bankLoans,microLoans,totalDebt,totalLimit,available:Math.max(0,totalLimit-totalDebt),slots:Math.max(0,creditPolicy.maxActiveLoans-active.length)};
+  }
+  function debtCapacity(player,rp,kind='credit'){
+    const summary=debtSummary(player,rp);
+    let reason='';
+    if(summary.activeLoans>=creditPolicy.maxActiveLoans)reason=`Достигнут лимит: максимум ${creditPolicy.maxActiveLoans} активных займов.`;
+    else if(kind==='micro'&&summary.microLoans>=creditPolicy.maxMicroLoans)reason=`Можно иметь только ${creditPolicy.maxMicroLoans} активный микрозайм.`;
+    else if(kind!=='micro'&&summary.bankLoans>=creditPolicy.maxBankLoans)reason=`Можно иметь только ${creditPolicy.maxBankLoans} активных банковских кредита.`;
+    const productCap=kind==='micro'?creditPolicy.microCap:creditPolicy.bankLoanCap;
+    const maxAmount=reason?0:Math.max(0,Math.min(productCap,summary.available,creditPolicy.hardCap-summary.totalDebt));
+    if(!reason&&maxAmount<100)reason='Недостаточно доступного лимита до общего потолка долга.';
+    return {...summary,maxAmount,allowed:!reason&&maxAmount>=100,reason};
+  }
   function goalCelebrationText(player){return player?.rp?.goalCelebration||'';}
   const habitOptions = ['Ночные тусовки','Алкоголь','Рекреационные наркотики','Азартные игры','Ставки на спорт','Секс перед матчем','Курение','Импульсивные покупки'];
   const activityOptions = ['Восстановление и сон','Спокойный вечер с семьёй','Вечеринка','Ночной клуб','Алкогольная вечеринка','Рискованная компания','Благотворительное мероприятие','Встреча с болельщиками','Медийное интервью','Свидание','Кино и отдых'];
@@ -281,7 +308,7 @@
     if(!Array.isArray(player.languages))player.languages=[];
     if(!player.rp||typeof player.rp!=='object')player.rp={};
     const rp=player.rp;
-    Object.assign(rp,{friends:Array.isArray(rp.friends)?rp.friends:[],cash:Number.isFinite(Number(rp.cash))?Number(rp.cash):Math.max(5000,Math.round((Number(player.wage)||500)*10)),lifestyle:rp.lifestyle||'balanced',habits:Array.isArray(rp.habits)?rp.habits:[],addictions:Array.isArray(rp.addictions)?rp.addictions:[],debts:Array.isArray(rp.debts)?rp.debts:[],collections:Array.isArray(rp.collections)?rp.collections:[],inventory:Array.isArray(rp.inventory)?rp.inventory:[],pendingDecisions:Array.isArray(rp.pendingDecisions)?rp.pendingDecisions:[],goalCelebration:rp.goalCelebration||'Спокойный жест',decisionMarkers:rp.decisionMarkers&&typeof rp.decisionMarkers==='object'?rp.decisionMarkers:{matches:[],trophies:[]},properties:Array.isArray(rp.properties)?rp.properties:[],vehicles:Array.isArray(rp.vehicles)?rp.vehicles:[],activities:Array.isArray(rp.activities)?rp.activities:[],diaryEntries:Array.isArray(rp.diaryEntries)?rp.diaryEntries:[],sponsors:Array.isArray(rp.sponsors)?rp.sponsors:[],businesses:Array.isArray(rp.businesses)?rp.businesses:[],mediaHistory:Array.isArray(rp.mediaHistory)?rp.mediaHistory:[],nationalityCases:Array.isArray(rp.nationalityCases)?rp.nationalityCases:[],children:Array.isArray(rp.children)?rp.children:[],languageProgress:rp.languageProgress||{},positionFamiliarity:rp.positionFamiliarity||{},training:rp.training||{leftFoot:player.foot==='Левая'?80:20,rightFoot:player.foot==='Правая'?80:20},fanRelations:Number.isFinite(Number(rp.fanRelations))?Number(rp.fanRelations):65,clubRelations:Number.isFinite(Number(rp.clubRelations))?Number(rp.clubRelations):65,careerPath:rp.careerPath||'footballer',weeklyExpenses:Number(rp.weeklyExpenses)||0,relationshipStyle:rp.relationshipStyle||'monogamy',international:rp.international&&typeof rp.international==='object'?rp.international:{currentTeam:player.nationalTeam||null,squadType:null,caps:0,goals:0,assists:0,callups:0,staffRelations:65,pendingCallup:null,history:[],declinedUntilWeek:0,lastSelectionCheckWeek:0},legalCase:rp.legalCase||null,crimeHistory:Array.isArray(rp.crimeHistory)?rp.crimeHistory:[],prisonWeeksRemaining:Math.max(0,Number(rp.prisonWeeksRemaining)||0),offFieldHistory:Array.isArray(rp.offFieldHistory)?rp.offFieldHistory:[]});
+    Object.assign(rp,{friends:Array.isArray(rp.friends)?rp.friends:[],cash:Number.isFinite(Number(rp.cash))?Number(rp.cash):Math.max(5000,Math.round((Number(player.wage)||500)*10)),lifestyle:rp.lifestyle||'balanced',habits:Array.isArray(rp.habits)?rp.habits:[],addictions:Array.isArray(rp.addictions)?rp.addictions:[],debts:Array.isArray(rp.debts)?rp.debts:[],collections:Array.isArray(rp.collections)?rp.collections:[],inventory:Array.isArray(rp.inventory)?rp.inventory:[],pendingDecisions:Array.isArray(rp.pendingDecisions)?rp.pendingDecisions:[],goalCelebration:rp.goalCelebration||'Спокойный жест',decisionMarkers:rp.decisionMarkers&&typeof rp.decisionMarkers==='object'?rp.decisionMarkers:{matches:[],trophies:[]},properties:Array.isArray(rp.properties)?rp.properties:[],vehicles:Array.isArray(rp.vehicles)?rp.vehicles:[],activities:Array.isArray(rp.activities)?rp.activities:[],diaryEntries:Array.isArray(rp.diaryEntries)?rp.diaryEntries:[],sponsors:Array.isArray(rp.sponsors)?rp.sponsors:[],businesses:Array.isArray(rp.businesses)?rp.businesses:[],mediaHistory:Array.isArray(rp.mediaHistory)?rp.mediaHistory:[],nationalityCases:Array.isArray(rp.nationalityCases)?rp.nationalityCases:[],children:Array.isArray(rp.children)?rp.children:[],languageProgress:rp.languageProgress||{},positionFamiliarity:rp.positionFamiliarity||{},training:rp.training||{leftFoot:player.foot==='Левая'?80:20,rightFoot:player.foot==='Правая'?80:20},fanRelations:Number.isFinite(Number(rp.fanRelations))?Number(rp.fanRelations):65,clubRelations:Number.isFinite(Number(rp.clubRelations))?Number(rp.clubRelations):65,careerPath:rp.careerPath||'footballer',weeklyExpenses:Number(rp.weeklyExpenses)||0,relationshipStyle:rp.relationshipStyle||'monogamy',international:rp.international&&typeof rp.international==='object'?rp.international:{currentTeam:player.nationalTeam||null,squadType:null,caps:0,goals:0,assists:0,callups:0,staffRelations:65,pendingCallup:null,history:[],declinedUntilWeek:0,lastSelectionCheckWeek:0},legalCase:rp.legalCase||null,crimeHistory:Array.isArray(rp.crimeHistory)?rp.crimeHistory:[],prisonWeeksRemaining:Math.max(0,Number(rp.prisonWeeksRemaining)||0),offFieldHistory:Array.isArray(rp.offFieldHistory)?rp.offFieldHistory:[],filmProject:rp.filmProject&&typeof rp.filmProject==='object'?rp.filmProject:null,filmHistory:Array.isArray(rp.filmHistory)?rp.filmHistory:[],filmCooldownRemaining:Math.max(0,Number(rp.filmCooldownRemaining)||0),actingReputation:Math.max(0,Math.min(100,Number(rp.actingReputation)||0))});
     rp.sponsors.filter(x=>x.active!==false).sort((a,b)=>(Number(b.weeklyPayment)||0)-(Number(a.weeklyPayment)||0)).slice(creditPolicy.personalSponsorLimit).forEach(x=>{x.active=false;x.expiredReason='Превышен лимит активных рекламных контрактов';});
     rp.debts.forEach(d=>{if(!d||Number(d.balance)<=0)return;d.kind=d.kind||'credit';d.missedPayments=Math.max(0,Number(d.missedPayments)||0);d.termMonths=Math.max(3,Number(d.termMonths)|| (d.kind==='micro'?3:24));const normalRate=d.kind==='micro'?.0085:.0032;d.weeklyRate=Math.min(Number(d.weeklyRate)||normalRate,normalRate);d.installment=Math.max(25,Number(d.installment)||Math.ceil(Number(d.principal||d.balance)/d.termMonths+Number(d.balance)*d.weeklyRate*4));d.nextPaymentWeek=Number(d.nextPaymentWeek)||0;d.missedPayments=Number(d.missedPayments)||0;});
     rp.collections.forEach(c=>{c.status=c.status||'Активно';c.agency=c.agency||collectionAgencies[0];});
@@ -381,12 +408,22 @@
       rp.debts.forEach(d=>{
         if(!(Number(d.balance)>0))return;
         const rate=Math.max(0,Math.min(.02,Number(d.weeklyRate)||.0032));
-        d.balance+=Math.max(1,Math.round(d.balance*rate));
+        const debtNow=rp.debts.reduce((sum,item)=>sum+Math.max(0,Number(item.balance)||0),0);
+        const interestRoom=Math.max(0,creditPolicy.hardCap-debtNow);
+        const interest=Math.min(Math.max(1,Math.round(d.balance*rate)),interestRoom);
+        d.balance+=interest;
         if(!d.nextPaymentWeek)d.nextPaymentWeek=week+4;
         if(week>=Number(d.nextPaymentWeek)){
           const due=Math.min(d.balance,Math.max(25,Number(d.installment)||Math.ceil(d.balance/Math.max(4,Number(d.termMonths)||24))));
           if(rp.cash>=due){rp.cash-=due;d.balance=Math.max(0,d.balance-due);d.missedPayments=0;d.lastPaymentWeek=week;d.lastPayment=due;}
-          else{d.missedPayments=(Number(d.missedPayments)||0)+1;d.overdueAmount=(Number(d.overdueAmount)||0)+Math.max(20,Math.round(due*.07));d.balance+=Math.max(20,Math.round(due*.07));}
+          else{
+            d.missedPayments=(Number(d.missedPayments)||0)+1;
+            const penalty=Math.max(20,Math.round(due*.07));
+            const penaltyRoom=Math.max(0,creditPolicy.hardCap-rp.debts.reduce((sum,item)=>sum+Math.max(0,Number(item.balance)||0),0));
+            const penaltyAdded=Math.min(penalty,penaltyRoom);
+            d.overdueAmount=(Number(d.overdueAmount)||0)+penaltyAdded;
+            d.balance+=penaltyAdded;
+          }
           d.nextPaymentWeek=week+4;
           if(d.balance<=0){d.balance=0;const collection=rp.collections.find(c=>c.debtId===d.id&&c.status==='Активно');if(collection){collection.status='Закрыто';collection.closedWeek=week;}}
         }
@@ -400,6 +437,48 @@
         c.balance=Number(rp.debts.find(d=>d.id===c.debtId)?.balance)||0;
         if(week-Number(c.lastContactWeek||0)>=4){c.lastContactWeek=week;c.contacts=(Number(c.contacts)||0)+1;rp.activities.unshift({id:uid('act'),week,season:world.season,title:'Контакт коллекторского агентства',detail:`${c.agency} повторно связалось с игроком по поводу задолженности.`});player.morale=Math.max(10,(Number(player.morale)||65)-.5);}
       });
+      // Film productions occupy real calendar weeks and compete with football workload.
+      const project=rp.filmProject;
+      if(!project&&Number(rp.filmCooldownRemaining)>0)rp.filmCooldownRemaining=Math.max(0,Number(rp.filmCooldownRemaining)-1);
+      if(project&&project.status==='in-production'&&project.lastUpdatedKey!==`${world.season}:${week}`){
+        project.lastUpdatedKey=`${world.season}:${week}`;
+        if(player.isInPrison){
+          project.status='cancelled';project.outcome='Проект прекращён из-за заключения';
+          const penalty=Math.min(rp.cash,Math.max(0,Number(project.cancelPenalty)||0));rp.cash-=penalty;
+          rp.filmHistory.unshift({...project,completedSeason:world.season,completedWeek:week,paid:0,outcome:project.outcome});
+          rp.filmProject=null;rp.filmCooldownRemaining=8;
+          rp.activities.unshift({id:uid('act'),week,season:world.season,title:'Съёмки сорваны',detail:`Проект «${project.title}» расторгнут из-за невозможности участвовать в съёмках. Удержано ${penalty}.`});
+          if(window.FO_ENGINE?.addNews)window.FO_ENGINE.addNews(world,'player',`${player.name} выбыл из кинопроекта`,`Съёмки фильма «${project.title}» прекращены.`,{playerId:player.id,type:'film-project'});
+        }else if(player.injury){
+          project.pausedWeeks=(Number(project.pausedWeeks)||0)+1;
+          if(project.pausedWeeks===1)rp.activities.unshift({id:uid('act'),week,season:world.season,title:'Съёмки приостановлены',detail:`Производство фильма «${project.title}» поставлено на паузу до восстановления игрока.`});
+        }else{
+          project.weeksCompleted=(Number(project.weeksCompleted)||0)+1;
+          project.weeksRemaining=Math.max(0,(Number(project.weeksRemaining)||1)-1);
+          const role=filmRoles[project.roleKey]||filmRoles.cameo;
+          player.fatigue=Math.min(100,(Number(player.fatigue)||0)+role.weeklyFatigue);
+          player.form=Math.max(20,(Number(player.form)||65)-role.weeklyFormLoss);
+          if(project.weeksCompleted%4===0&&project.roleKey!=='cameo'){
+            rp.clubRelations=Math.max(0,(Number(rp.clubRelations)||65)-1);
+            rp.activities.unshift({id:uid('act'),week,season:world.season,title:'Нагрузка из-за съёмок',detail:'Плотный график кинопроекта мешает полноценному восстановлению и подготовке к матчам.'});
+          }
+          if(project.weeksRemaining<=0){
+            const quality=(Number(player.rating)||55)*.38+(Number(player.form)||65)*.25+(100-(Number(player.fatigue)||0))*.18+(Number(rp.fanRelations)||65)*.10+(player.characterTraits?.includes('Харизматичный')?3:0);
+            const successChance=Math.max(.28,Math.min(.9,.45+(quality-62)*.012));
+            const success=Math.random()<successChance;
+            const paid=Math.round((Number(project.totalFee)||0)*(success?1.12:.48));
+            rp.cash+=paid;rp.actingReputation=Math.max(0,Math.min(100,(Number(rp.actingReputation)||0)+(success?5:-2)));
+            if(success){player.morale=Math.min(100,(Number(player.morale)||65)+3);rp.fanRelations=Math.min(100,(Number(rp.fanRelations)||65)+2);}
+            else{player.morale=Math.max(0,(Number(player.morale)||65)-3);}
+            const outcome=success?'Успешная премьера':'Сдержанная реакция критиков';
+            const finished={...project,status:'completed',outcome,success,paid,completedSeason:world.season,completedWeek:week};
+            rp.filmHistory.unshift(finished);rp.filmHistory=rp.filmHistory.slice(0,20);rp.mediaHistory.unshift({outlet:'Киноиндустрия',title:`${project.title} · ${project.roleLabel}`,sentiment:outcome,season:world.season});
+            rp.filmProject=null;rp.filmCooldownRemaining=4;
+            rp.activities.unshift({id:uid('act'),week,season:world.season,title:'Завершены съёмки фильма',detail:`${project.title}: ${outcome}. Гонорар ${paid}.`});
+            if(window.FO_ENGINE?.addNews)window.FO_ENGINE.addNews(world,'media',success?`${player.name} успешно дебютировал в кино`:`Премьера фильма с участием ${player.name} получила смешанные отзывы`,`${project.title}. Роль: ${project.roleLabel.toLowerCase()}. ${outcome}. Гонорар футболиста — ${paid}.`,{playerId:player.id,type:'film-project'});
+          }
+        }
+      }
       if(player.isInPrison){player.morale=Math.max(5,(Number(player.morale)||65)-.9);rp.clubRelations=Math.max(0,(Number(rp.clubRelations)||65)-.2);}
       if(rp.habits.includes('Алкоголь')||rp.habits.includes('Ночные тусовки')){player.fatigue=Math.min(100,(Number(player.fatigue)||0)+2);player.morale=Math.max(20,(Number(player.morale)||65)-.2);}
       if(rp.habits.includes('Рекреационные наркотики')){player.form=Math.max(25,(Number(player.form)||65)-.25);player.morale=Math.max(15,(Number(player.morale)||65)-.15);}
@@ -435,5 +514,5 @@
       if(rp.friends.length)player.morale=Math.min(100,(Number(player.morale)||65)+.04*rp.friends.length);if(rp.cash<0)player.morale=Math.max(15,(Number(player.morale)||65)-.2);
     });
   }
-  window.FO_RP={characterTraits,kitBrands,commercialBrands,mediaBrands,languages,lifestyles,properties,vehicles,marketplace,goalCelebrations,creditPolicy,collectionAgencies,creditLimit,goalCelebrationText,habitOptions,activityOptions,topics,uid,rand,pick,avatar,makeRelative,generateFamily,seed,analyzeBiography,ensure,relativeCountry,countryLanguage,weeklyUpdate};
+  window.FO_RP={characterTraits,kitBrands,commercialBrands,mediaBrands,languages,lifestyles,properties,vehicles,marketplace,goalCelebrations,creditPolicy,filmRoles,filmTitles,collectionAgencies,creditLimit,debtSummary,debtCapacity,goalCelebrationText,habitOptions,activityOptions,topics,uid,rand,pick,avatar,makeRelative,generateFamily,seed,analyzeBiography,ensure,relativeCountry,countryLanguage,weeklyUpdate};
 })();

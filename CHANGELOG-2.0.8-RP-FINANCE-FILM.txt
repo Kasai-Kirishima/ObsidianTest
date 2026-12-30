@@ -1,0 +1,22 @@
+FUTSIM OBSIDIAN 2.0.8 — RP FINANCE & FILM BETA
+
+FINANCE
+- Maximum 3 active debts at once: up to 2 bank loans and 1 microloan.
+- Total outstanding debt hard cap: EUR 200,000.
+- Per-loan cap: EUR 100,000 bank / EUR 2,500 microloan.
+- New borrowing is blocked when count or balance limits are reached.
+- Interest and missed-payment penalties cannot push the combined debt above EUR 200,000.
+- Existing saves keep their outstanding balances; if legacy debt is already above the new cap, new borrowing is blocked and no additional interest/penalty is added until the balance falls below the cap.
+
+FILM CAREER
+- Film work is now a timed project rather than an instant reward.
+- One active film project at a time; roles last 3–14 game weeks.
+- Projects add fatigue and reduce form; heavier roles can weaken club relations.
+- Payment is made after completion and depends on the premiere outcome.
+- Injuries pause production; imprisonment terminates the project.
+- Four-week rest between completed projects; eight weeks after cancellation.
+- Early cancellation may incur a fee and reduce club relations.
+
+DATA
+- Data version 44; RP beta marker 6.
+- Existing film history, debt records, player biographies and career data are preserved.

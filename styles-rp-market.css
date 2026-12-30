@@ -1,5 +1,5 @@
-/* RP finance, marketplace and club commercial slots — compact v2.0.7 layer */
-.rp-credit-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+/* RP finance, marketplace and club commercial slots — compact v2.0.8 layer */
+.rp-credit-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .rp-credit-summary>div{display:grid;gap:4px;padding:10px;border-radius:10px;background:rgba(5,13,18,.34);border:1px solid rgba(142,177,179,.13)}
 .rp-credit-summary small{font-size:9px;color:var(--muted,#90a1ad);letter-spacing:.08em;text-transform:uppercase}
 .rp-credit-summary b{font-size:14px;color:#e8f2ed;overflow-wrap:anywhere}
@@ -18,5 +18,15 @@
 .rp-celebration-art{height:84px;display:flex;justify-content:center;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse at 50% 100%,rgba(191,154,82,.16),transparent 68%),rgba(5,13,18,.3)}.rp-celebration-art img{height:140px;width:140px;object-fit:contain;margin-top:-25px;mix-blend-mode:screen;opacity:.9}
 .club-sponsor-editor{overflow:hidden}.club-sponsor-heading{display:flex;align-items:center;gap:12px;margin-bottom:10px}.club-sponsor-heading img{width:66px;height:66px;object-fit:cover;border-radius:10px}.club-sponsor-heading h4{margin:0 0 4px}.club-sponsor-heading small{color:var(--muted,#92a1aa)}.club-sponsor-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:11px}.club-sponsor-slots label{display:grid;gap:6px}.club-sponsor-slots label span{font-size:10px;font-weight:700;color:var(--muted,#9aabb1)}
 @media(max-width:1050px){.rp-market-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:720px){.rp-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-market-item{grid-template-columns:58px minmax(0,1fr);gap:7px}.rp-market-item>img{width:58px;height:58px}.rp-market-toolbar{grid-template-columns:1fr}.club-sponsor-slots{grid-template-columns:1fr}.rp-credit-summary b{font-size:12px}}
+@media(max-width:720px){.rp-credit-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-market-item{grid-template-columns:58px minmax(0,1fr);gap:7px}.rp-market-item>img{width:58px;height:58px}.rp-market-toolbar{grid-template-columns:1fr}.club-sponsor-slots{grid-template-columns:1fr}.rp-credit-summary b{font-size:12px}}
 @media(max-width:420px){.rp-market-grid{grid-template-columns:1fr}.rp-market-item{grid-template-columns:72px minmax(0,1fr)}.rp-market-item>img{width:72px;height:72px}.rp-credit-summary{gap:4px}.rp-credit-summary>div{padding:7px 6px}.rp-credit-summary b{font-size:10px}.rp-collector-row{grid-template-columns:minmax(0,1fr) auto}.rp-collector-row .btn{grid-column:1/-1;justify-self:start}}
+
+.rp-debt-counts{font-size:11px;color:var(--muted,#90a1ad);padding:7px 9px;border:1px solid rgba(142,177,179,.13);border-radius:9px;background:rgba(5,13,18,.24);line-height:1.6}
+.rp-debt-counts b{color:#e8f2ed;font-variant-numeric:tabular-nums}
+.rp-film-project{display:grid;gap:9px;padding:12px;border:1px solid rgba(112,190,150,.22);border-radius:12px;background:linear-gradient(135deg,rgba(36,92,69,.18),rgba(5,13,18,.32))}
+.rp-film-project-head,.rp-film-project-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rp-film-project-head b{color:#eef7f1}.rp-film-project-head span,.rp-film-project small{font-size:11px;color:var(--muted,#90a1ad)}
+.rp-film-project-meta{font-size:11px;color:var(--muted,#90a1ad)}.rp-film-project-meta b{color:#d6e9dd}
+.rp-film-progress{height:7px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08)}.rp-film-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#62c58c,#b3df83)}
+.rp-film-availability{padding:10px 12px;border-radius:9px;border:1px solid rgba(142,177,179,.13);background:rgba(5,13,18,.24);font-size:12px;color:#d6e9dd}
+.rp-film-active-tag{align-self:center;font-size:10px;letter-spacing:.08em;font-weight:800;color:#9fd9b2}
